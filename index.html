@@ -102,6 +102,12 @@ section.s{padding-block:clamp(64px,8vw,112px) 0}
 .tr .amt{font-weight:500;font-feature-settings:"tnum";white-space:nowrap;font-size:16px}
 .note{font-size:13.5px;color:var(--muted);margin-top:18px}
 
+/* asset management */
+.am{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 48px;border-top:1px solid var(--rule)}
+.am article{padding:26px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:14px minmax(0,1fr);gap:4px 16px}
+.am article::before{content:"";width:8px;height:8px;border:1px solid var(--teal);transform:rotate(45deg);margin-top:12px;grid-row:span 2}
+.am h3{font-size:24px}
+.am p{color:var(--muted);font-size:16px}
 /* yachting */
 .yacht{background:var(--bur);color:var(--cream);margin-top:clamp(64px,8vw,112px)}
 .yacht .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);padding-block:clamp(64px,8vw,112px);align-items:center}
@@ -122,6 +128,10 @@ section.s{padding-block:clamp(64px,8vw,112px) 0}
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
 .person{background:var(--paper);padding:30px;display:grid;gap:6px;align-content:start;box-shadow:0 1px 2px rgba(64,28,34,.04),0 12px 32px rgba(64,28,34,.05);border-top:1px solid var(--teal)}
 .mono{width:56px;height:56px;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 1px var(--teal);display:grid;place-items:center;font-family:var(--serif);font-size:22px;color:var(--bur);margin-bottom:10px}
+.portrait{aspect-ratio:4/5;margin:-30px -30px 18px;background:var(--tint);display:grid;place-items:center;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.02);display:block}
+.portrait .mono{margin:0}
+.portrait:not(.has){aspect-ratio:auto;margin:0 0 10px;background:none;place-items:start}
 .person h3{font-size:27px}
 .person .role{color:var(--muted);font-size:15px}
 .person p{font-size:15.5px;margin-top:8px}
@@ -174,6 +184,7 @@ dialog button{justify-self:start}
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
     <a href="#property">Property</a>
+    <a href="#asset-management">Asset management</a>
     <a href="#yachting">Yachting</a>
     <a href="#track-record">Track record</a>
     <a href="#team">The team</a>
@@ -188,7 +199,7 @@ dialog button{justify-self:start}
     <span class="div">Real estate &nbsp;|&nbsp; Yachting</span>
     <div class="motif" aria-hidden="true"><i></i><b></b><i></i></div>
     <h1 id="h1">A new standard in the private client space.</h1>
-    <p>Arete &amp; Co advises private clients on prime homes and yachts: buying, selling, letting and chartering, handled personally and with complete discretion.</p>
+    <p>Arete &amp; Co advises private clients on prime homes and yachts: buying, selling, letting, managing and chartering, handled personally and with complete discretion.</p>
     <div class="btns"><a class="btn light" href="#enquire">Make an enquiry</a><a class="btn ghost" href="#track-record">Our track record</a></div>
     <div class="cities"><span>London</span><span>·</span><span>Dubai</span><span>·</span><span>Abu Dhabi</span></div>
     <p class="spears">Shortlisted · Spear's Property Broker of the Year 2026</p>
@@ -210,12 +221,20 @@ dialog button{justify-self:start}
     <article><h3>Letting</h3><p>Long and short lets of prime homes, with carefully referenced tenants and a clear view of every viewing, offer and step along the way.</p><a href="#enquire" data-topic="Letting a property">Talk about letting</a></article>
   </div>
 
-  <div class="figs" aria-label="Track record in figures">
-    <div><b id="f-deals">39</b><span>completed sales and lettings</span></div>
-    <div><b id="f-ldn">£108m</b><span>of London homes sold</span></div>
-    <div><b>£18m</b><span>largest single sale, Eaton Terrace</span></div>
-    <div><b>Twice</b><span>shortlisted, Spear's Property Broker of the Year</span></div>
+</section>
+
+<section class="s" id="asset-management" aria-labelledby="h-am">
+  <div class="head"><div><span class="kicker">Arete &amp; Co Asset Management</span><h2 id="h-am">Your home, managed as an asset</h2></div>
+    <p>For owners of prime homes and portfolios who expect more than property management: one senior adviser who protects the value of the property, the income it earns and, above all, your time.</p></div>
+  <div class="am">
+    <article><h3>Lettings and income</h3><p>Tenant selection, renewals and rent reviews run with the long-term value of the home in mind, not just the next tenancy.</p></article>
+    <article><h3>Maintenance and works</h3><p>Planned upkeep, contractors tendered and supervised, and refurbishments overseen from brief to snagging, with photographs and sign-off at each stage.</p></article>
+    <article><h3>Compliance</h3><p>Safety certificates, licences, insurance and deposit protection kept current and on record, so nothing lapses.</p></article>
+    <article><h3>Household services</h3><p>Coordination of housekeeping, security, concierge and seasonal opening and closing of the home while you are away.</p></article>
+    <article><h3>Reporting</h3><p>Clear, regular statements of income, costs and works, with every document kept in one place.</p></article>
+    <article><h3>Strategy</h3><p>An annual review of value, yield and options: hold, refurbish, re-let or sell, with advice you can act on.</p></article>
   </div>
+  <div class="btns"><a class="btn dark" href="#enquire" data-topic="Asset management">Talk about asset management</a></div>
 </section>
 
 <section class="s" id="track-record" aria-labelledby="h-tr">
@@ -248,14 +267,14 @@ dialog button{justify-self:start}
   <div class="head"><div><span class="kicker">The team</span><h2 id="h-team">Senior brokers, personally</h2></div>
     <p>Every client works directly with a senior broker. Our members are experienced private client advisers who own their relationships and answer their own phones.</p></div>
   <div class="team">
-    <article class="person"><div class="mono" aria-hidden="true">AE</div><h3>Alex Evagora</h3><span class="role">Founder and Principal</span>
+    <article class="person"><div class="portrait" data-photo="team/alex.jpg"><span class="mono" aria-hidden="true">AE</span></div><h3>Alex Evagora</h3><span class="role">Founder and Principal</span>
       <p>More than twelve years in prime residential property, from CBRE Residential to heading the private offices of DDRE Global and Driven Properties in Dubai. Twice shortlisted for Spear's Property Broker of the Year.</p>
       <div class="ct"><a href="mailto:ae@areteandco.com">ae@areteandco.com</a><a href="tel:+447703624175">+44 7703 624175</a></div></article>
-    <article class="person"><div class="mono" aria-hidden="true">RH</div><h3>Ramy Hallak</h3><span class="role">Private Client Advisor, Real Estate · Founding Member</span>
-      <div class="ct"><a href="mailto:rh@areteandco.com">rh@areteandco.com</a></div></article>
-    <article class="person"><div class="mono" aria-hidden="true">SK</div><h3>Sasha Kolomenskyi</h3><span class="role">Private Client Advisor, Real Estate · Founding Member</span>
+    <article class="person"><div class="portrait" data-photo="team/ramy.jpg"><span class="mono" aria-hidden="true">RH</span></div><h3>Ramy Hallak</h3><span class="role">Private Client Advisor, Real Estate · Founding Member</span>
+      <div class="ct"><a href="mailto:rh@areteandco.com">rh@areteandco.com</a><a href="tel:+447584070898">+44 7584 070898</a></div></article>
+    <article class="person"><div class="portrait" data-photo="team/sasha.jpg"><span class="mono" aria-hidden="true">SK</span></div><h3>Sasha Kolomenskyi</h3><span class="role">Private Client Advisor, Real Estate · Founding Member</span>
       <p>Speaks English, Ukrainian, Russian and Polish.</p>
-      <div class="ct"><a href="mailto:sk@areteandco.com">sk@areteandco.com</a></div></article>
+      <div class="ct"><a href="mailto:sk@areteandco.com">sk@areteandco.com</a><a href="tel:+447470427810">+44 7470 427810</a></div></article>
   </div>
 </section>
 
@@ -281,7 +300,7 @@ dialog button{justify-self:start}
     <form id="enqForm" novalidate>
       <div class="row2"><label>Your name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
       <div class="row2"><label>Telephone (optional)<input name="tel" type="tel" autocomplete="tel"></label>
-        <label>I'm interested in<select name="topic" id="topic"><option>Selling a property</option><option>Buying a property</option><option>Letting a property</option><option>Renting a home</option><option>Yachting</option><option>Membership (brokers)</option><option>Something else</option></select></label></div>
+        <label>I'm interested in<select name="topic" id="topic"><option>Selling a property</option><option>Buying a property</option><option>Letting a property</option><option>Renting a home</option><option>Asset management</option><option>Yachting</option><option>Membership (brokers)</option><option>Something else</option></select></label></div>
       <label>Your message<textarea name="msg" placeholder="Area, budget, timing, or anything else that helps"></textarea></label>
       <p class="formnote" id="fstatus" role="status">This opens a ready-written email to ae@areteandco.com in your own email app. Nothing is stored on this website.</p>
       <div class="btns" style="margin-top:4px"><button class="btn dark" type="submit">Send by email</button><button class="btn" type="button" id="waSend" style="box-shadow:inset 0 0 0 1px var(--rule)">Send on WhatsApp</button></div>
@@ -293,7 +312,7 @@ dialog button{justify-self:start}
 
 <footer><div class="wrap">
   <div class="top"><img src="logo.png" alt="Arete &amp; Co" width="900" height="112">
-    <nav aria-label="Footer"><a href="#property">Property</a><a href="#yachting">Yachting</a><a href="#track-record">Track record</a><a href="#team">The team</a><a href="https://client.areteandco.com">Client log in</a><a href="#" id="privacyLink">Privacy</a></nav></div>
+    <nav aria-label="Footer"><a href="#property">Property</a><a href="#asset-management">Asset management</a><a href="#yachting">Yachting</a><a href="#track-record">Track record</a><a href="#team">The team</a><a href="https://client.areteandco.com">Client log in</a><a href="#" id="privacyLink">Privacy</a></nav></div>
   <div class="legal"><span>London · Dubai · Abu Dhabi</span>
     <span>Arete &amp; Co is a trading name of Arete RE London Ltd, registered in England and Wales, company number 17017938.</span>
     <span>Office 3, 51 South Audley Street, Mayfair, London W1K 2AA</span></div>
@@ -360,8 +379,6 @@ const TRACK = [
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const all=TRACK.flatMap(g=>g[1]);
-$("#f-deals").textContent=all.length;
-$("#f-ldn").textContent="£"+Math.round(TRACK[0][1].reduce((t,r)=>t+Number(r[2].replace(/[^\d]/g,"")),0)/1e6)+"m";
 const tabs=$(".tabs"), list=$("#tr");
 const groups=[["London",g=>g[0].startsWith("London")],["Dubai and Abu Dhabi",g=>!g[0].startsWith("London")]];
 function show(i){
@@ -373,6 +390,7 @@ tabs.innerHTML=groups.map(([n])=>`<button type="button">${n}</button>`).join("")
 tabs.querySelectorAll("button").forEach((b,i)=>b.addEventListener("click",()=>show(i)));
 show(0);
 
+document.querySelectorAll('[data-photo]').forEach(f=>{const i=new Image();i.alt='';i.onload=()=>{f.innerHTML='';f.appendChild(i);f.classList.add('has');};i.src=f.dataset.photo;});
 const nav=$("#nav"),menu=$(".menu");
 menu.addEventListener("click",()=>{const o=nav.classList.toggle("open");menu.setAttribute("aria-expanded",o);});
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");}));
