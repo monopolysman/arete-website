@@ -1,0 +1,35 @@
+[
+  {
+    "ref": "PC-01",
+    "rex": "862483",
+    "drawing": "mansion",
+    "kind": "sale",
+    "title": "An apartment within a private mansion",
+    "area": "North London, N2",
+    "price": "£16,950,000",
+    "facts": [],
+    "notes": []
+  },
+  {
+    "ref": "PC-02",
+    "rex": "862485",
+    "drawing": "townhouse",
+    "kind": "sale",
+    "title": "A three-bedroom residence in Mayfair",
+    "area": "Mayfair, W1",
+    "price": "£7,495,000",
+    "facts": ["3 bedrooms"],
+    "notes": []
+  },
+  {
+    "ref": "PC-03",
+    "rex": "862487",
+    "drawing": "block",
+    "kind": "sale",
+    "title": "A two-bedroom apartment in Mayfair",
+    "area": "Mayfair, W1",
+    "price": "Price on application",
+    "facts": ["2 bedrooms", "808 sq ft"],
+    "notes": []
+  }
+]

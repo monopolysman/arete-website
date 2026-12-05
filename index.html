@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Arete &amp; Co | Private Client Real Estate and Yachting Advisory</title>
 <meta name="description" content="Arete &amp; Co is a private client brokerage for prime real estate and yachting, with offices in London, Dubai and Abu Dhabi.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://hooks.zapier.com; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://plausible.io; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://hooks.zapier.com https://plausible.io; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:title" content="Arete &amp; Co">
 <meta property="og:description" content="A new standard in the private client space. Real estate and yachting, London, Dubai and Abu Dhabi.">
@@ -187,7 +187,37 @@ dialog .in{padding:32px;display:grid;gap:12px;font-size:15.5px}
 dialog h3{font-size:30px}
 dialog button{justify-self:start}
 .plband{max-width:760px;border-top:1px solid var(--rule);padding-top:44px}.plband h2{font-size:clamp(34px,4vw,48px)}
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px}
+.pc-card{background:var(--paper);border:1px solid var(--rule);display:grid;grid-template-rows:auto 1fr}
+.pc-draw{position:relative;background:var(--tint);color:var(--teal-lt);padding:26px 22px 14px;border-bottom:1px solid var(--rule)}
+.pc-draw svg{display:block;width:100%;height:auto;max-height:180px}
+.pc-ref{position:absolute;top:14px;right:16px;font-size:11px;letter-spacing:.24em;color:var(--teal)}
+.pc-body{padding:24px 26px 26px;display:grid;gap:8px;align-content:start}
+.pc-area{margin:0;font-size:13px;color:var(--muted);letter-spacing:.04em}
+.pc-body h3{font-size:27px;line-height:1.12}
+.pc-price{margin:4px 0 0;font-family:var(--serif);font-size:22px;color:var(--bur)}
+.pc-facts,.pc-notes{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted)}
+.pc-facts li+li::before{content:"";display:inline-block;width:4px;height:4px;border:1px solid var(--teal-lt);transform:rotate(45deg);margin:0 12px 2px -10px}
+.pc-req{justify-self:start;margin-top:14px;background:none;border:0;border-bottom:1px solid var(--teal-lt);padding:4px 0;font:400 15px var(--sans);color:var(--bur);cursor:pointer}
+.pc-req:hover{color:var(--teal)}
+.pc-foot{margin:22px 0 0;font-size:14px;color:var(--muted)}.pc-foot a{color:var(--teal)}
+.pc-dialog{width:min(560px,calc(100vw - 32px));border:1px solid var(--rule);border-top:2px solid var(--teal-lt);background:var(--paper);color:var(--ink);padding:30px 30px 26px;max-height:calc(100vh - 32px);overflow:auto}
+.pc-dialog::backdrop{background:rgba(44,34,36,.45)}
+.pc-dialog h3{font-size:28px;margin-bottom:4px}.pc-d-meta{margin:0 0 18px;font-size:13px;color:var(--muted);letter-spacing:.04em}
+.pc-dialog form{display:grid;gap:14px}.pc-dialog label{display:grid;gap:5px;font-size:13px;color:var(--muted)}
+.pc-dialog input:not([type=radio]):not([type=checkbox]),.pc-dialog textarea{font:300 16px var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--rule);padding:8px 0;border-radius:0}
+.pc-dialog textarea{border:1px solid var(--rule);padding:8px 10px;resize:vertical}
+.pc-dialog input:focus,.pc-dialog textarea:focus{outline:none;border-color:var(--teal-lt)}
+.pc-dialog .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.pc-dialog .row2{grid-template-columns:1fr}}
+.pc-role{border:0;padding:0;margin:0;display:flex;gap:22px;flex-wrap:wrap}.pc-role legend{font-size:13px;color:var(--muted);margin-bottom:6px;padding:0}
+.pc-dialog .pc-role label,.pc-dialog .pc-consent{display:flex!important;flex-direction:row!important;grid-template-columns:none!important;gap:8px;align-items:center!important;font-size:14px!important;color:var(--ink)!important}
+.pc-dialog .pc-role input,.pc-dialog .pc-consent input{order:-1;accent-color:var(--teal-lt);width:16px!important;height:16px!important;min-height:0!important;margin:0!important;padding:0!important;flex:none;align-self:center}
+.pc-fine{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}.pc-fine a{color:inherit}
+.pc-dialog .btn{justify-self:start}.pc-msg{margin:0;font-size:14px;color:var(--muted);min-height:1.3em}.pc-msg.err{color:#8a2a2a}
+.pc-close{position:absolute;top:10px;right:12px;background:none;border:0;font:300 28px/1 var(--sans);color:var(--muted);cursor:pointer;padding:4px 8px}
+.pc-dialog .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
+<script defer src="analytics.js"></script>
 </head>
 <body>
 
@@ -234,6 +264,34 @@ dialog button{justify-self:start}
   </div>
 
 </section>
+
+<section class="s" id="private-collection" aria-labelledby="h-pc" hidden>
+  <div class="head"><div><span class="kicker">Off-market</span><h2 id="h-pc">The Private Collection</h2></div>
+    <p>Some owners prefer not to appear on the open market. These homes are offered quietly, without photographs or addresses. Request the private brochure and a senior broker will be in touch personally.</p></div>
+  <div class="pc-grid" id="pc-grid"></div>
+  <p class="pc-foot">Full particulars and material information are shared once we have spoken. Prices are asking prices. <a href="#private-list">Join the private list</a> to hear about new off-market homes first.</p>
+</section>
+
+<dialog class="pc-dialog" id="pc-dialog" aria-labelledby="pc-d-h">
+  <button type="button" class="pc-close" aria-label="Close">×</button>
+  <span class="kicker" id="pc-d-h">Private brochure</span>
+  <h3 class="pc-d-title"></h3>
+  <p class="pc-d-meta"></p>
+  <form novalidate>
+    <div class="row2"><label>Your name<input name="name" autocomplete="name" required maxlength="120"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="160"></label></div>
+    <label>Telephone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+    <fieldset class="pc-role"><legend>I am</legend>
+      <label><input type="radio" name="role" value="principal" checked> Buying for myself</label>
+      <label><input type="radio" name="role" value="advisor"> Advising a client</label></fieldset>
+    <label>Anything we should know (optional)<textarea name="message" rows="3" maxlength="1500" placeholder="Timing, position, or what drew you to this home"></textarea></label>
+    <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
+    <label class="pc-consent"><input type="checkbox" name="consent" value="yes"> <span>Also send me occasional emails about new off-market homes. I can unsubscribe at any time.</span></label>
+    <p class="pc-fine">We use your details to respond to this request and verify your interest before sharing photographs or an address. See our <a href="legal.html#privacy">privacy notice</a>.</p>
+    <button class="btn dark" type="submit">Request the brochure</button>
+    <p class="pc-msg" role="status" aria-live="polite"></p>
+  </form>
+  <div class="pc-done" hidden><h3 tabindex="-1">Thank you.</h3><p>Your request is with us. A senior broker will be in touch personally, usually within one working day.</p></div>
+</dialog>
 
 <section class="s" id="asset-management" aria-labelledby="h-am">
   <div class="head"><div><span class="kicker">Arete &amp; Co Asset Management</span><h2 id="h-am">Your home, managed as an asset</h2></div>
@@ -328,7 +386,7 @@ dialog button{justify-self:start}
 
 <footer><div class="wrap">
   <div class="top"><img src="logo.png" alt="Arete &amp; Co" width="900" height="112">
-    <nav aria-label="Footer"><a href="#property">Property</a><a href="#asset-management">Asset management</a><a href="#yachting">Yachting</a><a href="#track-record">Track record</a><a href="#team">The team</a><a href="https://client.areteandco.com">Client log in</a><a href="legal.html">Legal and fees</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#complaints">Complaints</a></nav></div>
+    <nav aria-label="Footer"><a href="#property">Property</a><a href="#asset-management">Asset management</a><a href="#private-collection" data-pc-link hidden>Private Collection</a><a href="#yachting">Yachting</a><a href="#track-record">Track record</a><a href="#team">The team</a><a href="https://client.areteandco.com">Client log in</a><a href="legal.html">Legal and fees</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#complaints">Complaints</a></nav></div>
   <div class="legal"><span>London · Dubai · Abu Dhabi</span>
     <span>Arete &amp; Co is a trading name of Arete RE London Limited, registered in England and Wales, company number 17017938. Registered office: 51 South Audley Street, Mayfair, London W1K 2AA. VAT GB 514 9232 02. Member of the Property Redress Scheme (PRS057916) and UKALA (24877), with client money protection: <a href="https://www.areteandco.com/ukala-cmp-certificate.pdf" style="color:inherit">certificate</a>. ICO ZC139482. HMRC AML supervision XFML00000220576.</span>
     <span>Trading address: Office 3, 51 South Audley Street, Mayfair, London W1K 2AA · <a href="legal.html#tenant-fees" style="color:inherit">Tenant fees</a> · <a href="legal.html#renters-rights" style="color:inherit">Renters' Rights Act</a></span></div>
@@ -417,6 +475,7 @@ f.addEventListener("submit",e=>{e.preventDefault();const m=compose();if(!m)retur
 $("#waSend").addEventListener("click",()=>{const m=compose();if(!m)return;window.open(`https://wa.me/447888868473?text=${encodeURIComponent(m.subject+"\n"+m.body)}`,"_blank","noopener");});
 }
 </script>
+<script src="offmarket.js"></script>
 <script src="signup.js" data-site="areteandco.com" data-slidein="1"></script>
 </body>
 </html>

@@ -100,6 +100,7 @@
         .then(function () {
           root.innerHTML = '<div class="done"><h3 tabindex="-1">Thank you, ' + name.split(/\s+/)[0].replace(/[<>&"]/g, "") + ".</h3><p>You are on the Arete &amp; Co private list. We write rarely, and only when we have something worth sharing.</p></div>";
           var h = root.querySelector("h3"); if (h) h.focus();
+          if (window.plausible) window.plausible("Private list sign-up", { props: { site: site } });
           if (onDone) onDone();
         })
         .catch(function () {
