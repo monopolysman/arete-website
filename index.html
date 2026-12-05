@@ -5,15 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Arete &amp; Co | Private Client Real Estate and Yachting Advisory</title>
 <meta name="description" content="Arete &amp; Co is a private client brokerage for prime real estate and yachting, with offices in London, Dubai and Abu Dhabi.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:title" content="Arete &amp; Co">
 <meta property="og:description" content="A new standard in the private client space. Real estate and yachting, London, Dubai and Abu Dhabi.">
 <link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@200;300;400;500&display=swap">
 <script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location=window.location.href}catch(e){}}</script>
 <style>
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/cormorant-garamond-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/outfit-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/outfit-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/outfit-latin-500-normal.woff2) format("woff2")}
+
 /* VOICE: a Mayfair private office: reserved, exact, warm. No hype.
    IDEA: the house letterhead opened out into a page. Burgundy and sand from the logo, porcelain paper, serif numerals.
    ONE BOLD MOVE: the opening statement set very large in Cormorant on burgundy, with a hairline facade drawing.
@@ -202,7 +209,7 @@ dialog button{justify-self:start}
     <p>Arete &amp; Co advises private clients on prime homes and yachts: buying, selling, letting, managing and chartering, handled personally and with complete discretion.</p>
     <div class="btns"><a class="btn light" href="#enquire">Make an enquiry</a><a class="btn ghost" href="#track-record">Our track record</a></div>
     <div class="cities"><span>London</span><span>·</span><span>Dubai</span><span>·</span><span>Abu Dhabi</span></div>
-    <p class="spears">Shortlisted · Spear's Property Broker of the Year 2026</p>
+    <p class="spears">Shortlisted · Spear's 500 Property Broker of the Year 2026</p>
   </div>
   <svg viewBox="0 0 300 330" aria-hidden="true"><g fill="none" stroke="#2f7471" stroke-width="1">
     <path d="M30 110 L150 46 L270 110"/><path d="M40 110h220M48 110v200M252 110v200M30 310h240"/><circle cx="150" cy="82" r="11"/>
@@ -268,7 +275,7 @@ dialog button{justify-self:start}
     <p>Every client works directly with a senior broker. Our members are experienced private client advisers who own their relationships and answer their own phones.</p></div>
   <div class="team">
     <article class="person"><div class="portrait" data-photo="team/alex.jpg"><span class="mono" aria-hidden="true">AE</span></div><h3>Alex Evagora</h3><span class="role">Founder and Principal</span>
-      <p>More than twelve years in prime residential property, from CBRE Residential to heading the private offices of DDRE Global and Driven Properties in Dubai. Twice shortlisted for Spear's Property Broker of the Year.</p>
+      <p>More than twelve years in prime residential property, from CBRE Residential to heading the private offices of DDRE Global and Driven Properties in Dubai. Twice shortlisted for Spear's 500 Property Broker of the Year.</p>
       <div class="ct"><a href="mailto:ae@areteandco.com">ae@areteandco.com</a><a href="tel:+447703624175">+44 7703 624175</a></div></article>
     <article class="person"><div class="portrait" data-photo="team/ramy.jpg"><span class="mono" aria-hidden="true">RH</span></div><h3>Ramy Hallak</h3><span class="role">Private Client Advisor, Real Estate · Founding Member</span>
       <div class="ct"><a href="mailto:rh@areteandco.com">rh@areteandco.com</a><a href="tel:+447584070898">+44 7584 070898</a></div></article>
@@ -302,7 +309,7 @@ dialog button{justify-self:start}
       <div class="row2"><label>Telephone (optional)<input name="tel" type="tel" autocomplete="tel"></label>
         <label>I'm interested in<select name="topic" id="topic"><option>Selling a property</option><option>Buying a property</option><option>Letting a property</option><option>Renting a home</option><option>Asset management</option><option>Yachting</option><option>Membership (brokers)</option><option>Something else</option></select></label></div>
       <label>Your message<textarea name="msg" placeholder="Area, budget, timing, or anything else that helps"></textarea></label>
-      <p class="formnote" id="fstatus" role="status">This opens a ready-written email to ae@areteandco.com in your own email app. Nothing is stored on this website.</p>
+      <p class="formnote" id="fstatus" role="status">This opens a ready-written email to ae@areteandco.com in your own email app. Nothing is stored on this website. See our <a href="legal.html#privacy">privacy notice</a>.</p>
       <div class="btns" style="margin-top:4px"><button class="btn dark" type="submit">Send by email</button><button class="btn" type="button" id="waSend" style="box-shadow:inset 0 0 0 1px var(--rule)">Send on WhatsApp</button></div>
     </form>
   </div>
@@ -312,18 +319,13 @@ dialog button{justify-self:start}
 
 <footer><div class="wrap">
   <div class="top"><img src="logo.png" alt="Arete &amp; Co" width="900" height="112">
-    <nav aria-label="Footer"><a href="#property">Property</a><a href="#asset-management">Asset management</a><a href="#yachting">Yachting</a><a href="#track-record">Track record</a><a href="#team">The team</a><a href="https://client.areteandco.com">Client log in</a><a href="#" id="privacyLink">Privacy</a></nav></div>
+    <nav aria-label="Footer"><a href="#property">Property</a><a href="#asset-management">Asset management</a><a href="#yachting">Yachting</a><a href="#track-record">Track record</a><a href="#team">The team</a><a href="https://client.areteandco.com">Client log in</a><a href="legal.html">Legal and fees</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#complaints">Complaints</a></nav></div>
   <div class="legal"><span>London · Dubai · Abu Dhabi</span>
-    <span>Arete &amp; Co is a trading name of Arete RE London Ltd, registered in England and Wales, company number 17017938.</span>
-    <span>Office 3, 51 South Audley Street, Mayfair, London W1K 2AA</span></div>
+    <span>Arete &amp; Co is a trading name of Arete RE London Limited, registered in England and Wales, company number 17017938. Registered office: 51 South Audley Street, Mayfair, London W1K 2AA.</span>
+    <span>Trading address: Office 3, 51 South Audley Street, Mayfair, London W1K 2AA · <a href="legal.html#tenant-fees" style="color:inherit">Tenant fees</a> · <a href="legal.html#renters-rights" style="color:inherit">Renters' Rights Act</a></span></div>
 </div></footer>
 
-<dialog id="privacy"><div class="in"><h3>Privacy</h3>
-  <p>This website does not use cookies, analytics or tracking of any kind, and it does not store anything you type.</p>
-  <p>The enquiry form opens an email or WhatsApp message in your own app, so your details reach us only when you choose to send them. We use them solely to reply to your enquiry and to provide the services you ask for, and we never sell or share them for marketing.</p>
-  <p>Clients who use the client log in see their dashboard decrypted in their own browser with their own password; the information is stored encrypted and is unreadable to anyone else.</p>
-  <p>To ask what we hold about you, or to have it corrected or deleted, email ae@areteandco.com.</p>
-  <button class="btn dark" type="button" id="closePrivacy">Close</button></div></dialog>
+
 
 <script>
 {
@@ -404,9 +406,6 @@ function compose(){
 }
 f.addEventListener("submit",e=>{e.preventDefault();const m=compose();if(!m)return;location.href=`mailto:ae@areteandco.com?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;$("#fstatus").textContent="Your email app should now be open with your message ready to send.";});
 $("#waSend").addEventListener("click",()=>{const m=compose();if(!m)return;window.open(`https://wa.me/447888868473?text=${encodeURIComponent(m.subject+"\n"+m.body)}`,"_blank","noopener");});
-const dlg=$("#privacy");
-$("#privacyLink").addEventListener("click",e=>{e.preventDefault();dlg.showModal();});
-$("#closePrivacy").addEventListener("click",()=>dlg.close());
 }
 </script>
 </body>
