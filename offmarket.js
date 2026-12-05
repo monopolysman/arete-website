@@ -103,11 +103,13 @@
     msg.className = "pc-msg err";
     if (!name) { msg.textContent = "Please enter your name."; f.namedItem("name").focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "Please enter a valid email address."; f.namedItem("email").focus(); return; }
+    var phone = f.namedItem("phone").value.trim();
+    if (phone.replace(/\D/g, "").length < 7) { msg.textContent = "Please enter a telephone number so a broker can call you."; f.namedItem("phone").focus(); return; }
     var role = form.querySelector("input[name=role]:checked");
     var body = new URLSearchParams();
     body.set("type", "brochure");
     body.set("name", name); body.set("email", email);
-    body.set("phone", f.namedItem("phone").value.trim());
+    body.set("phone", phone);
     body.set("role", role ? role.value : "");
     body.set("message", f.namedItem("message").value.trim());
     body.set("consent", f.namedItem("consent").checked ? "yes" : "");
