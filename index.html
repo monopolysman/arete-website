@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Arete &amp; Co | Private Client Real Estate and Yachting Advisory</title>
 <meta name="description" content="Arete &amp; Co is a private client brokerage for prime real estate and yachting, with offices in London, Dubai and Abu Dhabi.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://hooks.zapier.com; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:title" content="Arete &amp; Co">
 <meta property="og:description" content="A new standard in the private client space. Real estate and yachting, London, Dubai and Abu Dhabi.">
@@ -186,6 +186,7 @@ dialog::backdrop{background:rgba(46,19,24,.55)}
 dialog .in{padding:32px;display:grid;gap:12px;font-size:15.5px}
 dialog h3{font-size:30px}
 dialog button{justify-self:start}
+.plband{max-width:760px;border-top:1px solid var(--rule);padding-top:44px}.plband h2{font-size:clamp(34px,4vw,48px)}
 </style>
 </head>
 <body>
@@ -296,6 +297,10 @@ dialog button{justify-self:start}
       <div class="btns"><a class="btn dark" href="#enquire" data-topic="Membership (brokers)">Enquire about membership</a></div></div>
     <ol><li>Keep your clients and your relationships.</li><li>Work under one respected name across property and yachting.</li><li>Introductions to clients from the firm, plus the tools, reporting and support that let you spend your time with them.</li></ol>
   </div>
+</section>
+
+<section class="s" id="private-list" aria-label="The private list">
+  <div class="plband" data-private-list data-level="h2" data-heading="The private list" data-lede="Off-market homes, new instructions and private market notes across property, yachting and aviation. Sent rarely, and only to those who ask."></div>
 </section>
 
 <section class="s" id="enquire" aria-labelledby="h-enq">
@@ -412,5 +417,6 @@ f.addEventListener("submit",e=>{e.preventDefault();const m=compose();if(!m)retur
 $("#waSend").addEventListener("click",()=>{const m=compose();if(!m)return;window.open(`https://wa.me/447888868473?text=${encodeURIComponent(m.subject+"\n"+m.body)}`,"_blank","noopener");});
 }
 </script>
+<script src="signup.js" data-site="areteandco.com" data-slidein="1"></script>
 </body>
 </html>
