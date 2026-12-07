@@ -18,7 +18,9 @@
     "title": "A three-bedroom residence in Mayfair",
     "area": "Mayfair, W1",
     "price": "£7,495,000",
-    "facts": ["3 bedrooms"],
+    "facts": [
+      "3 bedrooms"
+    ],
     "notes": []
   },
   {
@@ -29,7 +31,174 @@
     "title": "A two-bedroom apartment in Mayfair",
     "area": "Mayfair, W1",
     "price": "Price on application",
-    "facts": ["2 bedrooms", "808 sq ft"],
+    "facts": [
+      "2 bedrooms",
+      "808 sq ft"
+    ],
+    "notes": []
+  },
+  {
+    "ref": "PC-04",
+    "rex": "862742",
+    "drawing": "mansion",
+    "kind": "sale",
+    "title": "A seven-bedroom house in St John's Wood",
+    "area": "St John's Wood, NW8",
+    "price": "£110,000,000",
+    "facts": [
+      "7 bedrooms",
+      "31,000 sq ft"
+    ],
+    "notes": []
+  },
+  {
+    "ref": "PC-05",
+    "rex": "863337",
+    "drawing": "mansion",
+    "kind": "sale",
+    "title": "A five-bedroom house in St John's Wood",
+    "area": "St John's Wood, NW8",
+    "price": "£45,000,000",
+    "facts": [
+      "5 bedrooms",
+      "9,703 sq ft"
+    ],
+    "notes": []
+  },
+  {
+    "ref": "PC-06",
+    "rex": "861601",
+    "drawing": "mansion",
+    "kind": "sale",
+    "title": "A ten-bedroom house",
+    "area": "North London, N2",
+    "price": "£17,950,000",
+    "facts": [
+      "10 bedrooms"
+    ],
+    "notes": []
+  },
+  {
+    "ref": "PC-07",
+    "rex": "861600",
+    "drawing": "mansion",
+    "kind": "sale",
+    "title": "A five-bedroom house",
+    "area": "North London, N2",
+    "price": "£15,000,000",
+    "facts": [
+      "5 bedrooms"
+    ],
+    "notes": []
+  },
+  {
+    "ref": "PC-08",
+    "rex": "861156",
+    "drawing": "mansion",
+    "kind": "sale",
+    "title": "A six-bedroom house in Chelsea",
+    "area": "Chelsea, SW10",
+    "price": "Offers In Excess Of £12,000,000",
+    "facts": [
+      "6 bedrooms",
+      "5,042 sq ft"
+    ],
+    "notes": []
+  },
+  {
+    "ref": "PC-09",
+    "rex": "862746",
+    "drawing": "block",
+    "kind": "sale",
+    "title": "A three-bedroom apartment in Fitzrovia",
+    "area": "Fitzrovia, W1",
+    "price": "£9,500,000",
+    "facts": [
+      "3 bedrooms",
+      "3,523 sq ft"
+    ],
+    "notes": []
+  },
+  {
+    "ref": "PC-10",
+    "rex": "862831",
+    "drawing": "mansion",
+    "kind": "sale",
+    "title": "An eight-bedroom house in Kensington",
+    "area": "Kensington, W8",
+    "price": "£9,400,000",
+    "facts": [
+      "8 bedrooms",
+      "4,683 sq ft"
+    ],
+    "notes": []
+  },
+  {
+    "ref": "PC-11",
+    "rex": "861602",
+    "drawing": "block",
+    "kind": "sale",
+    "title": "A four-bedroom apartment",
+    "area": "North London, N2",
+    "price": "£7,950,000",
+    "facts": [
+      "4 bedrooms"
+    ],
+    "notes": []
+  },
+  {
+    "ref": "PC-12",
+    "rex": "862740",
+    "drawing": "block",
+    "kind": "sale",
+    "title": "A two-bedroom apartment in Fulham",
+    "area": "Fulham, SW6",
+    "price": "£1,250,000",
+    "facts": [
+      "2 bedrooms",
+      "838 sq ft"
+    ],
+    "notes": []
+  },
+  {
+    "ref": "PC-13",
+    "rex": "861770",
+    "drawing": "block",
+    "kind": "sale",
+    "title": "An one-bedroom apartment in Bayswater",
+    "area": "Bayswater, W2",
+    "price": "Guide Price £465,000",
+    "facts": [
+      "1 bedroom",
+      "521 sq ft"
+    ],
+    "notes": []
+  },
+  {
+    "ref": "PC-14",
+    "rex": "861596",
+    "drawing": "block",
+    "kind": "rent",
+    "title": "A four-bedroom apartment",
+    "area": "North London, N2",
+    "price": "£8,000 a week",
+    "facts": [
+      "4 bedrooms"
+    ],
+    "notes": []
+  },
+  {
+    "ref": "PC-15",
+    "rex": "861603",
+    "drawing": "block",
+    "kind": "rent",
+    "title": "A two-bedroom apartment in Westminster",
+    "area": "Westminster, SW1",
+    "price": "£6,950 a week",
+    "facts": [
+      "2 bedrooms",
+      "2,414 sq ft"
+    ],
     "notes": []
   }
 ]

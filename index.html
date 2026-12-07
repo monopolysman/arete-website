@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Arete &amp; Co | Private Client Real Estate and Yachting Advisory</title>
 <meta name="description" content="Arete &amp; Co is a private client brokerage for prime real estate and yachting, with offices in London, Dubai and Abu Dhabi.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://plausible.io; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://hooks.zapier.com https://plausible.io; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://plausible.io; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://uk-crm.cdns.rexsoftware.com; connect-src 'self' https://hooks.zapier.com https://plausible.io; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:title" content="Arete &amp; Co">
 <meta property="og:description" content="A new standard in the private client space. Real estate and yachting, London, Dubai and Abu Dhabi.">
@@ -216,6 +216,21 @@ dialog button{justify-self:start}
 .pc-dialog .btn{justify-self:start}.pc-msg{margin:0;font-size:14px;color:var(--muted);min-height:1.3em}.pc-msg.err{color:#8a2a2a}
 .pc-close{position:absolute;top:10px;right:12px;background:none;border:0;font:300 28px/1 var(--sans);color:var(--muted);cursor:pointer;padding:4px 8px}
 .pc-dialog .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ls-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:24px}.ls-bar .tabs{margin:0}
+.ls-bar select{font:300 16px var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:9px 16px;min-height:44px}
+.ls-count{margin-left:auto;font-size:14px;color:var(--muted)}
+.ls-card{background:var(--paper);border:1px solid var(--rule)}.ls-card:hover{border-color:var(--teal-lt)}
+.ls-open{display:grid;width:100%;height:100%;grid-template-rows:auto 1fr;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.ls-ph{position:relative;display:block;aspect-ratio:4/3;background:var(--tint);overflow:hidden}.ls-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ls-tag{position:absolute;left:14px;top:14px;background:var(--bur);color:var(--cream);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:5px 10px}
+.ls-body{padding:22px 24px 24px;display:grid;gap:6px;align-content:start}.ls-body h3{font-size:27px;line-height:1.12}
+.ls-empty{color:var(--muted)}#ls-more{margin-top:26px}
+.ls-dialog{width:min(920px,calc(100vw - 24px));padding:0}.ls-gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--tint)}
+.ls-gal img{flex:0 0 100%;width:100%;aspect-ratio:3/2;object-fit:cover;scroll-snap-align:start;display:block}
+.ls-nav{display:flex;justify-content:space-between;padding:10px 20px 0}.ls-nav button{min-width:44px;min-height:44px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--bur);font-size:20px;cursor:pointer}
+.ls-d-body{padding:14px 30px 30px;display:grid;gap:8px}.ls-d-body .kicker{margin:0}.ls-desc{white-space:pre-line;color:var(--ink);font-size:16px;max-width:70ch}
+.ls-fp{max-width:100%;border:1px solid var(--rule);background:#fff}.ls-ask{justify-self:start;margin-top:8px}
+.ls-dialog .pc-close{z-index:2;background:var(--paper);border-radius:999px}
 </style>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["RealEstateAgent", "Organization"], "@id": "https://www.areteandco.com/#org", "name": "Arete & Co", "legalName": "Arete RE London Limited", "url": "https://www.areteandco.com/", "logo": "https://www.areteandco.com/logo.png", "email": "ae@areteandco.com", "address": {"@type": "PostalAddress", "streetAddress": "Office 3, 51 South Audley Street", "addressLocality": "London", "postalCode": "W1K 2AA", "addressCountry": "GB"}, "areaServed": ["London", "Dubai", "Abu Dhabi"], "founder": {"@id": "https://www.areteandco.com/#alex"}}, {"@type": "Person", "name": "Alex Evagora", "jobTitle": "Founder and Principal", "email": "ae@areteandco.com", "telephone": "+447703624175", "knowsLanguage": ["English", "Greek", "Spanish"], "worksFor": {"@id": "https://www.areteandco.com/#org"}, "url": "https://www.areteandco.com/#team", "image": "https://www.areteandco.com/team/alex.jpg", "description": "Founder and principal of Arete & Co, a private client brokerage for prime real estate and yachting in London, Dubai and Abu Dhabi. Career spans CBRE Residential, DDRE Global (featured in Netflix's Buying London) and Driven Properties in Dubai, where he headed the Private Office team; twice shortlisted for Spear's 500 Property Broker of the Year.", "areaServed": ["London", "Mayfair", "Knightsbridge", "Belgravia", "Chelsea", "Marylebone", "Notting Hill", "Holland Park", "St John's Wood", "Hampstead", "Highgate", "Dubai", "Abu Dhabi"], "knowsAbout": ["Prime central London property", "Prime residential sales and lettings", "Dubai property", "Abu Dhabi property", "Yacht charter", "Private client advisory"], "sameAs": ["https://www.alexevagora.com/"], "@id": "https://www.areteandco.com/#alex"}, {"@type": "Person", "name": "Ramy Hallak", "jobTitle": "Private Client Advisor, Real Estate", "email": "rh@areteandco.com", "telephone": "+447584070898", "knowsLanguage": ["English"], "worksFor": {"@id": "https://www.areteandco.com/#org"}, "url": "https://www.areteandco.com/#team", "image": "https://www.areteandco.com/team/ramy.jpg", "description": "Founding broker at Arete & Co advising private clients on buying, selling and letting prime central London property in Mayfair, Knightsbridge, Belgravia, Chelsea, Kensington and Marylebone.", "areaServed": ["Prime Central London", "Mayfair", "Knightsbridge", "Belgravia", "Chelsea", "Kensington", "Marylebone"], "knowsAbout": ["Prime central London property", "Prime residential sales", "Prime residential lettings", "Private client advisory"]}, {"@type": "Person", "name": "Sasha Kolomenskyi", "jobTitle": "Private Client Advisor, Real Estate", "email": "sk@areteandco.com", "telephone": "+447470427810", "knowsLanguage": ["English", "Ukrainian", "Russian", "Polish"], "worksFor": {"@id": "https://www.areteandco.com/#org"}, "url": "https://www.areteandco.com/#team", "image": "https://www.areteandco.com/team/sasha.jpg", "description": "Founding broker at Arete & Co advising ultra-high-net-worth individuals and family offices on prime and off-market property in London, Dubai and Abu Dhabi, private jet charters and yacht charters.", "areaServed": ["London", "Dubai", "Abu Dhabi"], "knowsAbout": ["Prime residential property", "Off-market property", "Private jet charter", "Yacht charter", "Family office advisory"], "sameAs": ["https://www.instagram.com/sashakolomenskyi/"]}]}</script>
@@ -227,6 +242,7 @@ dialog button{justify-self:start}
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
     <a href="#property">Property</a>
+    <a href="#listings" data-ls-link hidden>For sale &amp; to let</a>
     <a href="#asset-management">Asset management</a>
     <a href="#yachting">Yachting</a>
     <a href="#track-record">Track record</a>
@@ -265,6 +281,26 @@ dialog button{justify-self:start}
   </div>
 
 </section>
+
+<section class="s" id="listings" aria-labelledby="h-ls" hidden>
+  <div class="head"><div><span class="kicker">Currently marketing</span><h2 id="h-ls">For sale &amp; to let</h2></div>
+    <p>Homes we are currently offering on the open market. For homes that are not advertised, see the Private Collection below or ask us about a private search.</p></div>
+  <div class="ls-bar">
+    <div class="tabs ls-kind" role="group" aria-label="Sale or let"><button type="button" data-kind="sale" aria-pressed="true">For sale</button><button type="button" data-kind="let" aria-pressed="false">To let</button></div>
+    <select id="ls-area" aria-label="Area"><option value="">All areas</option></select>
+    <span class="ls-count" id="ls-count" aria-live="polite"></span>
+  </div>
+  <div class="pc-grid" id="ls-grid"></div>
+  <button type="button" class="btn dark" id="ls-more" hidden>Show all</button>
+  <p class="pc-foot">Prices are asking prices or rents. Particulars are a guide only and do not form part of any contract.</p>
+</section>
+
+<dialog class="pc-dialog ls-dialog" id="ls-dialog" aria-labelledby="ls-d-h">
+  <button type="button" class="pc-close" aria-label="Close">×</button>
+  <div class="ls-gal"></div>
+  <div class="ls-nav"><button type="button" class="ls-prev" aria-label="Previous photograph">‹</button><button type="button" class="ls-next" aria-label="Next photograph">›</button></div>
+  <div class="ls-d-body"></div>
+</dialog>
 
 <section class="s" id="private-collection" aria-labelledby="h-pc" hidden>
   <div class="head"><div><span class="kicker">Off-market</span><h2 id="h-pc">The Private Collection</h2></div>
@@ -311,8 +347,8 @@ dialog button{justify-self:start}
 <section class="s" id="track-record" aria-labelledby="h-tr">
   <div class="head"><div><span class="kicker">Track record</span><h2 id="h-tr">Selected transactions</h2></div>
     <p>Completed sales and lettings advised by our founder, Alex Evagora, across London, Dubai and Abu Dhabi. Homes are shown by road or building only, and client names are never disclosed.</p></div>
-  <div class="tabs" role="group" aria-label="Show transactions"></div>
-  <ul class="tr" id="tr"></ul>
+  <div class="tabs" role="group" aria-label="Show transactions"><button type="button" aria-pressed="true">London</button><button type="button" aria-pressed="false">Dubai and Abu Dhabi</button></div>
+  <ul class="tr" id="tr"><li><span class="w"><b>Eaton Terrace</b><span>Belgravia SW1W · Sales</span></span><span class="amt">£18,000,000</span></li><li><span class="w"><b>The Bishops Avenue</b><span>Kenwood N6 · Sales</span></span><span class="amt">£15,000,000</span></li><li><span class="w"><b>The Bishops Avenue</b><span>Kenwood N2 · Sales</span></span><span class="amt">£12,500,000</span></li><li><span class="w"><b>Elgin Crescent</b><span>Notting Hill W11 · Sales</span></span><span class="amt">£10,500,000</span></li><li><span class="w"><b>Sheldon Avenue</b><span>Kenwood N6 · Sales</span></span><span class="amt">£8,500,000</span></li><li><span class="w"><b>South Audley Street</b><span>Mayfair W1K · Sales</span></span><span class="amt">£8,500,000</span></li><li><span class="w"><b>Ennismore Gardens</b><span>Knightsbridge SW7 · Sales</span></span><span class="amt">£5,600,000</span></li><li><span class="w"><b>Beak Street</b><span>Soho W1F · Sales</span></span><span class="amt">£4,600,000</span></li><li><span class="w"><b>Albert Terrace</b><span>Primrose Hill NW1 · Sales</span></span><span class="amt">£4,490,000</span></li><li><span class="w"><b>Atrium Apartments</b><span>St John&#39;s Wood NW8 · Sales</span></span><span class="amt">£3,800,000</span></li><li><span class="w"><b>Randolph Avenue</b><span>Little Venice W9 · Sales</span></span><span class="amt">£3,725,000</span></li><li><span class="w"><b>Portland Place</b><span>Marylebone W1B · Sales</span></span><span class="amt">£3,500,000</span></li><li><span class="w"><b>Soho Square</b><span>Soho W1D · Sales</span></span><span class="amt">£3,300,000</span></li><li><span class="w"><b>Lady Margaret Road</b><span>Tufnell Park N19 · Sales</span></span><span class="amt">£3,123,456</span></li><li><span class="w"><b>Prince Albert Road</b><span>St John&#39;s Wood NW8 · Sales</span></span><span class="amt">£2,750,000</span></li><li><span class="w"><b>Cadogan Gardens</b><span>Chelsea SW3 · Lettings</span></span><span class="amt">£832,000 a year</span></li></ul>
   <p class="note">Prices are the agreed sale price or annual rent.</p>
 </section>
 </div>
@@ -391,7 +427,7 @@ dialog button{justify-self:start}
 
 <footer><div class="wrap">
   <div class="top"><img src="logo.png" alt="Arete &amp; Co" width="900" height="112">
-    <nav aria-label="Footer"><a href="#property">Property</a><a href="#asset-management">Asset management</a><a href="#private-collection" data-pc-link hidden>Private Collection</a><a href="#yachting">Yachting</a><a href="#track-record">Track record</a><a href="#team">The team</a><a href="https://client.areteandco.com">Client log in</a><a href="legal.html">Legal and fees</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#complaints">Complaints</a></nav></div>
+    <nav aria-label="Footer"><a href="#property">Property</a><a href="#listings" data-ls-link hidden>For sale &amp; to let</a><a href="#asset-management">Asset management</a><a href="#private-collection" data-pc-link hidden>Private Collection</a><a href="#yachting">Yachting</a><a href="#track-record">Track record</a><a href="#team">The team</a><a href="https://client.areteandco.com">Client log in</a><a href="legal.html">Legal and fees</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#complaints">Complaints</a></nav></div>
   <div class="legal"><span>London · Dubai · Abu Dhabi</span>
     <span>Arete &amp; Co is a trading name of Arete RE London Limited, registered in England and Wales, company number 17017938. Registered office: 51 South Audley Street, Mayfair, London W1K 2AA. VAT GB 514 9232 02. Member of the Property Redress Scheme (PRS057916) and UKALA (24877), with client money protection: <a href="https://www.areteandco.com/ukala-cmp-certificate.pdf" style="color:inherit">certificate</a>. ICO ZC139482. HMRC AML supervision XFML00000220576.</span>
     <span>Trading address: Office 3, 51 South Audley Street, Mayfair, London W1K 2AA · <a href="legal.html#tenant-fees" style="color:inherit">Tenant fees</a> · <a href="legal.html#renters-rights" style="color:inherit">Renters' Rights Act</a></span></div>
@@ -480,6 +516,7 @@ f.addEventListener("submit",e=>{e.preventDefault();const m=compose();if(!m)retur
 $("#waSend").addEventListener("click",()=>{const m=compose();if(!m)return;window.open(`https://wa.me/447888868473?text=${encodeURIComponent(m.subject+"\n"+m.body)}`,"_blank","noopener");});
 }
 </script>
+<script src="listings.js"></script>
 <script src="offmarket.js"></script>
 <script src="signup.js" data-site="areteandco.com" data-slidein="1"></script>
 </body>
