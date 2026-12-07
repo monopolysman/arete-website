@@ -416,9 +416,10 @@ dialog button{justify-self:start}
       <div class="row2"><label>Your name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
       <div class="row2"><label>Telephone (optional)<input name="tel" type="tel" autocomplete="tel"></label>
         <label>I'm interested in<select name="topic" id="topic"><option>Selling a property</option><option>Buying a property</option><option>Letting a property</option><option>Renting a home</option><option>Asset management</option><option>Yachting</option><option>Membership (brokers)</option><option>Something else</option></select></label></div>
+      <input name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <label>Your message<textarea name="msg" placeholder="Area, budget, timing, or anything else that helps"></textarea></label>
-      <p class="formnote" id="fstatus" role="status">This opens a ready-written email to ae@areteandco.com in your own email app. Nothing is stored on this website. See our <a href="legal.html#privacy">privacy notice</a>.</p>
-      <div class="btns" style="margin-top:4px"><button class="btn dark" type="submit">Send by email</button><button class="btn" type="button" id="waSend" style="box-shadow:inset 0 0 0 1px var(--rule)">Send on WhatsApp</button></div>
+      <p class="formnote" id="fstatus" role="status">Your message comes straight to us and is recorded in our client system so we can reply. See our <a href="legal.html#privacy">privacy notice</a>.</p>
+      <div class="btns" style="margin-top:4px"><button class="btn dark" type="submit">Send enquiry</button><button class="btn" type="button" id="waSend" style="box-shadow:inset 0 0 0 1px var(--rule)">Send on WhatsApp</button></div>
     </form>
   </div>
 </section>
@@ -522,11 +523,11 @@ function compose(){
   if(!d.name.trim()||!/^\S+@\S+\.\S+$/.test(d.email.trim())){ $("#fstatus").textContent="Please add your name and a valid email address so we can reply."; return null; }
   return {subject:`Website enquiry: ${d.topic}`, body:`Name: ${d.name}\nEmail: ${d.email}\nTelephone: ${d.tel||"-"}\nInterested in: ${d.topic}\n\n${d.msg||""}`};
 }
-f.addEventListener("submit",e=>{e.preventDefault();const m=compose();if(!m)return;location.href=`mailto:ae@areteandco.com?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;$("#fstatus").textContent="Your email app should now be open with your message ready to send.";});
+f.addEventListener("submit",e=>{e.preventDefault();const m=compose();if(!m)return;const d=Object.fromEntries(new FormData(f));const body=new URLSearchParams({type:"contact",name:d.name.trim(),email:d.email.trim(),phone:(d.tel||"").trim(),topic:d.topic,message:d.msg||"",company:d.company||"",site:"areteandco.com",page:location.origin+location.pathname});const btn=f.querySelector("button[type=submit]");btn.disabled=true;$("#fstatus").textContent="Sending…";fetch("https://hooks.zapier.com/hooks/catch/29611551/uiifdNYJye65wx3M/",{method:"POST",mode:"no-cors",body}).then(()=>{$("#fstatus").textContent=`Thank you, ${d.name.trim().split(/\s+/)[0]}. Your message is with us and a senior broker will reply to you personally.`;f.reset();btn.disabled=false;if(window.plausible)window.plausible("Contact enquiry sent",{props:{topic:d.topic}});}).catch(()=>{btn.disabled=false;$("#fstatus").innerHTML=`That did not send. Please try again, or <a href="mailto:ae@areteandco.com?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}">email us directly</a>.`;});});
 $("#waSend").addEventListener("click",()=>{const m=compose();if(!m)return;window.open(`https://wa.me/447888868473?text=${encodeURIComponent(m.subject+"\n"+m.body)}`,"_blank","noopener");});
 }
 </script>
-<script src="listings.js?v=20261207"></script>
+<script src="listings.js?v=20261207b"></script>
 <script src="offmarket.js"></script>
 <script src="signup.js" data-site="areteandco.com" data-slidein="1"></script>
 </body>

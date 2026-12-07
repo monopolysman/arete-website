@@ -75,9 +75,10 @@
             '<label>Email<input name="email" type="email" autocomplete="email" required></label>' +
             '<label>Telephone<input name="tel" type="tel" autocomplete="tel"></label>' +
             '<label>I would like to<select name="want"><option>Arrange a viewing</option><option>Receive more details</option><option>Make an offer</option><option>Ask a question</option></select></label>' +
+            '<input name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">' +
             '<label>Message (optional)<textarea name="msg" placeholder="' + (sale ? "Your position, timing, or any questions" : "Move-in date, length of let, or any questions") + '"></textarea></label>' +
-            '<div class="pp-btns"><button class="btn dark" type="submit">Send by email</button><button class="btn pp-wa" type="button" id="ppformwa">Send on WhatsApp</button></div>' +
-            '<p class="pp-note" id="ppstatus" role="status">Goes straight to ' + esc(first) + ' from your own email or WhatsApp. Nothing is stored on this website. <a href="/legal.html#privacy">Privacy</a>.</p>' +
+            '<div class="pp-btns"><button class="btn dark" type="submit">Send enquiry</button><button class="btn pp-wa" type="button" id="ppformwa">Send on WhatsApp</button></div>' +
+            '<p class="pp-note" id="ppstatus" role="status">Goes straight to ' + esc(first) + ' and is recorded in our client system so we can reply. <a href="/legal.html#privacy">Privacy</a>.</p>' +
           "</form>" +
         "</div>" +
       "</aside></div>";
@@ -111,11 +112,26 @@
       };
     }
     function ping(ev) { if (window.plausible) window.plausible(ev, { props: { listing: h.road, broker: first } }); }
+    var HOOK = "https://hooks.zapier.com/hooks/catch/29611551/uiifdNYJye65wx3M/";
     f.addEventListener("submit", function (e) {
       e.preventDefault(); var m = compose(); if (!m) return;
-      location.href = "mailto:" + b.email + "?cc=ae@areteandco.com&subject=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.body);
-      st.textContent = "Your email app should now be open with your enquiry ready to send to " + first + ".";
-      ping("Property enquiry email");
+      var d = Object.fromEntries(new FormData(f));
+      var body = new URLSearchParams();
+      body.set("type", "enquiry"); body.set("listing", String(h.id)); body.set("title", about);
+      body.set("name", d.name.trim()); body.set("email", d.email.trim()); body.set("phone", (d.tel || "").trim());
+      body.set("want", d.want); body.set("message", d.msg || ""); body.set("company", d.company || "");
+      body.set("site", "areteandco.com"); body.set("page", url);
+      var btn = f.querySelector("button[type=submit]"); btn.disabled = true; st.textContent = "Sending…";
+      fetch(HOOK, { method: "POST", mode: "no-cors", body: body })
+        .then(function () {
+          f.innerHTML = '<p style="font-size:17px;line-height:1.6;margin:0">Thank you, ' + esc(d.name.trim().split(/\s+/)[0]) + ". " + esc(first) + " has your enquiry and will be in touch with you personally shortly.</p>" +
+            '<p class="pp-note">Prefer to talk now? <a href="' + esc(document.getElementById("ppwa").getAttribute("href")) + '" target="_blank" rel="noopener">WhatsApp ' + esc(first) + '</a> or call <a href="tel:' + esc(b.tel) + '">' + esc(b.telShow) + "</a>.</p>";
+          ping("Property enquiry sent");
+        })
+        .catch(function () {
+          btn.disabled = false;
+          st.innerHTML = 'That did not send. Please try again, or <a href="mailto:' + esc(b.email) + "?subject=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.body) + '">email ' + esc(first) + "</a>.";
+        });
     });
     document.getElementById("ppformwa").addEventListener("click", function () {
       var m = compose(); if (!m) return;
