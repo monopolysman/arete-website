@@ -347,7 +347,7 @@ dialog button{justify-self:start}
 <section class="s" id="track-record" aria-labelledby="h-tr">
   <div class="head"><div><span class="kicker">Track record</span><h2 id="h-tr">Selected transactions</h2></div>
     <p>Completed sales and lettings advised by our founder, Alex Evagora, across London, Dubai and Abu Dhabi. Homes are shown by road or building only, and client names are never disclosed.</p></div>
-  <div class="tabs" role="group" aria-label="Show transactions"><button type="button" aria-pressed="true">London</button><button type="button" aria-pressed="false">Dubai and Abu Dhabi</button></div>
+  <div class="tabs" id="tr-tabs" role="group" aria-label="Show transactions"><button type="button" aria-pressed="true">London</button><button type="button" aria-pressed="false">Dubai and Abu Dhabi</button></div>
   <ul class="tr" id="tr"><li><span class="w"><b>Eaton Terrace</b><span>Belgravia SW1W · Sales</span></span><span class="amt">£18,000,000</span></li><li><span class="w"><b>The Bishops Avenue</b><span>Kenwood N6 · Sales</span></span><span class="amt">£15,000,000</span></li><li><span class="w"><b>The Bishops Avenue</b><span>Kenwood N2 · Sales</span></span><span class="amt">£12,500,000</span></li><li><span class="w"><b>Elgin Crescent</b><span>Notting Hill W11 · Sales</span></span><span class="amt">£10,500,000</span></li><li><span class="w"><b>Sheldon Avenue</b><span>Kenwood N6 · Sales</span></span><span class="amt">£8,500,000</span></li><li><span class="w"><b>South Audley Street</b><span>Mayfair W1K · Sales</span></span><span class="amt">£8,500,000</span></li><li><span class="w"><b>Ennismore Gardens</b><span>Knightsbridge SW7 · Sales</span></span><span class="amt">£5,600,000</span></li><li><span class="w"><b>Beak Street</b><span>Soho W1F · Sales</span></span><span class="amt">£4,600,000</span></li><li><span class="w"><b>Albert Terrace</b><span>Primrose Hill NW1 · Sales</span></span><span class="amt">£4,490,000</span></li><li><span class="w"><b>Atrium Apartments</b><span>St John&#39;s Wood NW8 · Sales</span></span><span class="amt">£3,800,000</span></li><li><span class="w"><b>Randolph Avenue</b><span>Little Venice W9 · Sales</span></span><span class="amt">£3,725,000</span></li><li><span class="w"><b>Portland Place</b><span>Marylebone W1B · Sales</span></span><span class="amt">£3,500,000</span></li><li><span class="w"><b>Soho Square</b><span>Soho W1D · Sales</span></span><span class="amt">£3,300,000</span></li><li><span class="w"><b>Lady Margaret Road</b><span>Tufnell Park N19 · Sales</span></span><span class="amt">£3,123,456</span></li><li><span class="w"><b>Prince Albert Road</b><span>St John&#39;s Wood NW8 · Sales</span></span><span class="amt">£2,750,000</span></li><li><span class="w"><b>Cadogan Gardens</b><span>Chelsea SW3 · Lettings</span></span><span class="amt">£832,000 a year</span></li></ul>
   <p class="note">Prices are the agreed sale price or annual rent.</p>
 </section>
@@ -489,7 +489,7 @@ const TRACK = [
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const all=TRACK.flatMap(g=>g[1]);
-const tabs=$(".tabs"), list=$("#tr");
+const tabs=$("#tr-tabs"), list=$("#tr");
 const groups=[["London",g=>g[0].startsWith("London")],["Dubai and Abu Dhabi",g=>!g[0].startsWith("London")]];
 function show(i){
   tabs.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
