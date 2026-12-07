@@ -27,12 +27,12 @@
       .sort(function (a, b) { return amount(b.price) - amount(a.price); });
     document.getElementById("ls-count").textContent = rows.length + (rows.length === 1 ? " home" : " homes");
     grid.innerHTML = rows.length ? rows.slice(0, shown).map(function (h) {
-      return '<article class="ls-card"><button type="button" class="ls-open" data-id="' + esc(h.id) + '">' +
+      return '<article class="ls-card"><a class="ls-open" href="/property.html?id=' + encodeURIComponent(h.id) + '">' +
         '<span class="ls-ph"><img src="' + esc(h.images[0]) + '" alt="" loading="lazy" decoding="async"><span class="ls-tag">' + (h.kind === "sale" ? "For sale" : "To let") + "</span></span>" +
         '<span class="ls-body"><span class="pc-area">' + esc(h.area) + " · " + esc(h.district) + "</span>" +
         "<h3>" + esc(h.road) + "</h3>" +
         '<span class="pc-price">' + esc(h.price) + "</span>" +
-        '<ul class="pc-facts">' + facts(h) + "</ul></span></button></article>";
+        '<ul class="pc-facts">' + facts(h) + "</ul></span></a></article>";
     }).join("") : '<p class="ls-empty">Nothing to show here just now. Ask us about a private search or the Private Collection.</p>';
     var more = document.getElementById("ls-more");
     more.hidden = rows.length <= shown;

@@ -1,0 +1,128 @@
+/* Arete & Co property page: one page per listing, like Rightmove or Zoopla.
+   URL: /property.html?id=<Rex listing id>. Reads listings.json (built from Rex) and agents.json
+   (who looks after each listing). Roads and districts only, never house or flat numbers.
+   The enquiry form opens a ready-written email or WhatsApp to the broker in charge;
+   nothing is stored on this website. */
+(function () {
+  "use strict";
+  var root = document.getElementById("pp");
+  var bar = document.getElementById("ppbar");
+  var id = new URLSearchParams(location.search).get("id");
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function plural(n, w) { return n ? n + " " + w + (n > 1 ? "s" : "") : ""; }
+  function missing() {
+    root.innerHTML = '<div class="pp-missing"><h1>This home is no longer available</h1><p>It may have been sold or let. Please see what we are currently offering, or ask us about a private search.</p><p><a class="btn dark" href="/#listings">See current homes</a></p></div>';
+  }
+
+  Promise.all([
+    fetch("/listings.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : []; }),
+    fetch("/agents.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+  ]).then(function (res) {
+    var h = (res[0] || []).filter(function (x) { return String(x.id) === String(id); })[0];
+    if (!h) return missing();
+    var A = res[1] || {}, brokers = A.brokers || {};
+    var b = brokers[(A.listings || {})[String(h.id)] || A.default || "alex"] || {
+      name: "Alex Evagora", title: "Founder & Principal", email: "ae@areteandco.com", tel: "+447703624175", telShow: "+44 7703 624175", wa: "447888868473", photo: "team/alex.jpg"
+    };
+    var first = b.name.split(" ")[0];
+    var sale = h.kind === "sale";
+    var label = (sale ? "For sale" : "To let") + " · " + h.area + ", " + h.district;
+    var title = h.road + ", " + h.area + " " + h.district;
+    var about = h.road + ", " + h.area + " " + h.district + " (" + h.price + ")";
+    var url = location.origin + "/property.html?id=" + h.id;
+    var facts = [plural(h.beds, "bedroom"), plural(h.baths, "bathroom"), h.sqft ? h.sqft.toLocaleString("en-GB") + " sq ft" : "", h.tenure || "",
+      h.available ? "Available " + new Date(h.available + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : ""].filter(Boolean);
+    var imgs = h.images || [];
+
+    document.title = h.road + ", " + h.area + " | " + h.price + " | Arete & Co";
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute("content", (sale ? "For sale: " : "To let: ") + [plural(h.beds, "bedroom"), "home on " + h.road + ", " + h.area + ", " + h.price].filter(Boolean).join(" ") + ". Arete & Co.");
+
+    var waHello = "Hello " + first + ", I'm interested in " + about + " on the Arete & Co website: " + url;
+    var mailHello = "mailto:" + b.email + "?cc=ae@areteandco.com&subject=" + encodeURIComponent("Enquiry: " + h.road + ", " + h.area) + "&body=" + encodeURIComponent("Hello " + first + ",\n\nI'm interested in " + about + ".\n" + url + "\n\n");
+
+    root.innerHTML =
+      '<a class="pp-back" href="/#listings">← All homes ' + (sale ? "for sale" : "to let") + "</a>" +
+      '<div class="pp-gal">' +
+        '<div class="pp-track" id="pptrack">' + imgs.map(function (u, i) { return '<img src="' + esc(u) + '" alt="' + esc(h.road) + ", photograph " + (i + 1) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async">'; }).join("") + "</div>" +
+        (imgs.length > 1 ? '<button type="button" class="pp-nav pp-prev" aria-label="Previous photograph">‹</button><button type="button" class="pp-nav pp-next" aria-label="Next photograph">›</button><span class="pp-count" id="ppcount">1 / ' + imgs.length + "</span>" : "") +
+      "</div>" +
+      (imgs.length > 1 ? '<div class="pp-thumbs" id="ppthumbs">' + imgs.map(function (u, i) { return '<button type="button" aria-label="Photograph ' + (i + 1) + '"' + (i ? "" : ' aria-current="true"') + '><img src="' + esc(u) + '" alt="" loading="lazy"></button>'; }).join("") + "</div>" : "") +
+      '<div class="pp-grid"><div>' +
+        '<span class="kicker">' + esc(label) + "</span>" +
+        "<h1>" + esc(h.road) + "</h1>" +
+        '<p class="pc-price">' + esc(h.price) + "</p>" +
+        '<ul class="pc-facts">' + facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
+        (h.heading && h.description ? '<p style="font-size:19px;line-height:1.6;margin:22px 0 0">' + esc(h.heading) + "</p>" : "") +
+        "<h2>About this home</h2>" +
+        '<div class="pp-desc">' + esc(h.description || h.heading || "") + "</div>" +
+        ((h.floorplans || []).length ? '<h2>Floorplan</h2><div class="pp-fp">' + h.floorplans.map(function (u) { return '<img src="' + esc(u) + '" alt="Floorplan, ' + esc(h.road) + '" loading="lazy">'; }).join("") + "</div>" : "") +
+        '<p class="pc-foot" style="margin-top:28px">' + (sale ? "Asking price" : "Rent") + " as shown. Particulars are a guide only and do not form part of any contract. Exact address shared on enquiry.</p>" +
+      "</div>" +
+      '<aside class="pp-side">' +
+        '<div class="pp-card">' +
+          '<div class="pp-agent"><img src="/' + esc(b.photo) + '" alt=""><div><b>' + esc(b.name) + "</b><span>" + esc(b.title) + ", Arete &amp; Co</span></div></div>" +
+          '<div class="pp-acts">' +
+            '<a class="btn pp-wa" id="ppwa" href="https://wa.me/' + esc(b.wa) + "?text=" + encodeURIComponent(waHello) + '" target="_blank" rel="noopener">WhatsApp ' + esc(first) + "</a>" +
+            '<a class="btn dark" id="ppmail" href="' + esc(mailHello) + '">Email ' + esc(first) + "</a>" +
+            '<a class="btn" id="pptel" href="tel:' + esc(b.tel) + '" style="box-shadow:inset 0 0 0 1px var(--rule)">Call ' + esc(b.telShow) + "</a>" +
+          "</div>" +
+        "</div>" +
+        '<div class="pp-card"><h3>' + (sale ? "Arrange a viewing" : "Arrange a viewing") + "</h3>" +
+          '<form id="ppform" novalidate>' +
+            '<label>Your name<input name="name" autocomplete="name" required></label>' +
+            '<label>Email<input name="email" type="email" autocomplete="email" required></label>' +
+            '<label>Telephone<input name="tel" type="tel" autocomplete="tel"></label>' +
+            '<label>I would like to<select name="want"><option>Arrange a viewing</option><option>Receive more details</option><option>Make an offer</option><option>Ask a question</option></select></label>' +
+            '<label>Message (optional)<textarea name="msg" placeholder="' + (sale ? "Your position, timing, or any questions" : "Move-in date, length of let, or any questions") + '"></textarea></label>' +
+            '<div class="pp-btns"><button class="btn dark" type="submit">Send by email</button><button class="btn pp-wa" type="button" id="ppformwa">Send on WhatsApp</button></div>' +
+            '<p class="pp-note" id="ppstatus" role="status">Goes straight to ' + esc(first) + ' from your own email or WhatsApp. Nothing is stored on this website. <a href="/legal.html#privacy">Privacy</a>.</p>' +
+          "</form>" +
+        "</div>" +
+      "</aside></div>";
+
+    bar.innerHTML = '<a class="wa" href="' + root.querySelector("#ppwa").getAttribute("href") + '" target="_blank" rel="noopener">WhatsApp</a><a href="#ppform">Enquire</a><a href="tel:' + esc(b.tel) + '">Call</a>';
+    bar.hidden = false;
+
+    // Gallery
+    var track = document.getElementById("pptrack"), count = document.getElementById("ppcount"), thumbs = document.getElementById("ppthumbs");
+    function cur() { return Math.round(track.scrollLeft / Math.max(track.clientWidth, 1)); }
+    function go(i) { track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" }); }
+    if (count) {
+      root.querySelector(".pp-prev").addEventListener("click", function () { go(Math.max(0, cur() - 1)); });
+      root.querySelector(".pp-next").addEventListener("click", function () { go(Math.min(imgs.length - 1, cur() + 1)); });
+      track.addEventListener("scroll", function () {
+        var i = cur(); count.textContent = (i + 1) + " / " + imgs.length;
+        Array.prototype.forEach.call(thumbs.children, function (t, j) { t.setAttribute("aria-current", j === i ? "true" : "false"); });
+      }, { passive: true });
+      Array.prototype.forEach.call(thumbs.children, function (t, j) { t.addEventListener("click", function () { go(j); }); });
+      document.addEventListener("keydown", function (e) { if (e.target.closest && e.target.closest("form")) return; if (e.key === "ArrowLeft") go(Math.max(0, cur() - 1)); if (e.key === "ArrowRight") go(Math.min(imgs.length - 1, cur() + 1)); });
+    }
+
+    // Enquiry form
+    var f = document.getElementById("ppform"), st = document.getElementById("ppstatus");
+    function compose() {
+      var d = Object.fromEntries(new FormData(f));
+      if (!d.name.trim() || !/^\S+@\S+\.\S+$/.test(d.email.trim())) { st.textContent = "Please add your name and a valid email address so " + first + " can reply."; return null; }
+      return {
+        subject: (sale ? "Sales" : "Lettings") + " enquiry: " + h.road + ", " + h.area + " (" + d.want + ")",
+        body: "Property: " + about + "\n" + url + "\n\nName: " + d.name + "\nEmail: " + d.email + "\nTelephone: " + (d.tel || "-") + "\nI would like to: " + d.want + "\n\n" + (d.msg || "")
+      };
+    }
+    function ping(ev) { if (window.plausible) window.plausible(ev, { props: { listing: h.road, broker: first } }); }
+    f.addEventListener("submit", function (e) {
+      e.preventDefault(); var m = compose(); if (!m) return;
+      location.href = "mailto:" + b.email + "?cc=ae@areteandco.com&subject=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.body);
+      st.textContent = "Your email app should now be open with your enquiry ready to send to " + first + ".";
+      ping("Property enquiry email");
+    });
+    document.getElementById("ppformwa").addEventListener("click", function () {
+      var m = compose(); if (!m) return;
+      window.open("https://wa.me/" + b.wa + "?text=" + encodeURIComponent(m.subject + "\n" + m.body), "_blank", "noopener");
+      ping("Property enquiry WhatsApp");
+    });
+    ["ppwa", "ppmail", "pptel"].forEach(function (k) { var a = document.getElementById(k); if (a) a.addEventListener("click", function () { ping("Property contact " + k.slice(2)); }); });
+    ping("Property page");
+  }).catch(missing);
+})();

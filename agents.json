@@ -1,0 +1,70 @@
+{
+ "_note": "Who looks after each listing on the website (Rex listing id -> broker). Anything not listed goes to the default. Update from Rex 'Listing Agents'.",
+ "default": "alex",
+ "brokers": {
+  "alex": {
+   "name": "Alex Evagora",
+   "title": "Founder & Principal",
+   "email": "ae@areteandco.com",
+   "tel": "+447703624175",
+   "telShow": "+44 7703 624175",
+   "wa": "447888868473",
+   "photo": "team/alex.jpg"
+  },
+  "ramy": {
+   "name": "Ramy Hallak",
+   "title": "Private Client Advisor",
+   "email": "rh@areteandco.com",
+   "tel": "+447584070898",
+   "telShow": "+44 7584 070898",
+   "wa": "447584070898",
+   "photo": "team/ramy.jpg"
+  },
+  "sasha": {
+   "name": "Sasha Kolomenskyi",
+   "title": "Private Client Advisor",
+   "email": "sk@areteandco.com",
+   "tel": "+447470427810",
+   "telShow": "+44 7470 427810",
+   "wa": "447470427810",
+   "photo": "team/sasha.jpg"
+  }
+ },
+ "listings": {
+  "858446": "sasha",
+  "858475": "ramy",
+  "861156": "ramy",
+  "861770": "sasha",
+  "863596": "sasha",
+  "863598": "sasha",
+  "863599": "sasha",
+  "863600": "sasha",
+  "863602": "sasha",
+  "863603": "sasha",
+  "863605": "sasha",
+  "863606": "sasha",
+  "863608": "sasha",
+  "863611": "sasha",
+  "863614": "sasha",
+  "863615": "sasha",
+  "863616": "sasha",
+  "863618": "sasha",
+  "863620": "sasha",
+  "863622": "sasha",
+  "863623": "sasha",
+  "863625": "sasha",
+  "863626": "sasha",
+  "863628": "sasha",
+  "863630": "sasha",
+  "863634": "sasha",
+  "863635": "sasha",
+  "863636": "sasha",
+  "863637": "sasha",
+  "863638": "sasha",
+  "863639": "sasha",
+  "863641": "sasha",
+  "863643": "sasha",
+  "863647": "sasha",
+  "863648": "sasha"
+ }
+}
