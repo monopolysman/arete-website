@@ -23,7 +23,7 @@
     if (!h) return missing();
     var A = res[1] || {}, brokers = A.brokers || {};
     var b = brokers[(A.listings || {})[String(h.id)] || A.default || "alex"] || {
-      name: "Alex Evagora", title: "Founder & Principal", email: "ae@areteandco.com", tel: "+447703624175", telShow: "+44 7703 624175", wa: "447888868473", photo: "team/alex.jpg"
+      name: "Alex Evagora", title: "Founder", email: "ae@areteandco.com", tel: "+447703624175", telShow: "+44 7703 624175", wa: "447888868473", photo: "team/alex.jpg"
     };
     var first = b.name.split(" ")[0];
     var sale = h.kind === "sale";
