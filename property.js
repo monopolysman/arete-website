@@ -22,7 +22,8 @@
     var h = (res[0] || []).filter(function (x) { return String(x.id) === String(id); })[0];
     if (!h) return missing();
     var A = res[1] || {}, brokers = A.brokers || {};
-    var b = brokers[(A.listings || {})[String(h.id)] || A.default || "alex"] || {
+    var bkey = (A.listings || {})[String(h.id)] || A.default || "alex";
+    var b = brokers[bkey] || {
       name: "Alex Evagora", title: "Founder", email: "ae@areteandco.com", tel: "+447703624175", telShow: "+44 7703 624175", wa: "447888868473", photo: "team/alex.jpg"
     };
     var first = b.name.split(" ")[0];
@@ -62,7 +63,7 @@
       "</div>" +
       '<aside class="pp-side">' +
         '<div class="pp-card">' +
-          '<div class="pp-agent"><img src="/' + esc(b.photo) + '" alt=""><div><b>' + esc(b.name) + "</b><span>" + esc(b.title) + ", Arete &amp; Co</span></div></div>" +
+          '<a class="pp-agent" href="/' + esc(bkey) + '/" style="text-decoration:none;color:inherit"><img src="/' + esc(b.photo) + '" alt=""><div><b>' + esc(b.name) + "</b><span>" + esc(b.title) + ", Arete &amp; Co · View profile</span></div></a>" +
           '<div class="pp-acts">' +
             '<a class="btn pp-wa" id="ppwa" href="https://wa.me/' + esc(b.wa) + "?text=" + encodeURIComponent(waHello) + '" target="_blank" rel="noopener">WhatsApp ' + esc(first) + "</a>" +
             '<a class="btn dark" id="ppmail" href="' + esc(mailHello) + '">Email ' + esc(first) + "</a>" +
