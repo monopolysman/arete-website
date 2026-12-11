@@ -46,6 +46,18 @@
    "telShow": "",
    "wa": "",
    "photo": "team/ryan.jpg"
+  },
+  "hedi": {
+   "name": "Hedi Rad",
+   "title": "Property Management and Administration, London",
+   "email": "pcl@areteandco.com",
+   "tel": "",
+   "telShow": "",
+   "wa": "",
+   "linkedin": "",
+   "instagram": "",
+   "homes": false,
+   "photo": "team/hedi.jpg"
   }
  },
  "listings": {

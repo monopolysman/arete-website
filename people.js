@@ -7,7 +7,7 @@
   "use strict";
   var slug = document.body.getAttribute("data-broker");
   var grid = document.getElementById("mg-grid");
-  if (!slug || !grid) return;
+  if (!slug) return;
   var first = document.body.getAttribute("data-first") || "us";
   var all = [], kind = "sale";
 
@@ -36,7 +36,7 @@
     }).join("");
   }
 
-  Promise.all([
+  if (grid) Promise.all([
     fetch("/listings.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : []; }),
     fetch("/agents.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; })
   ]).then(function (res) {
