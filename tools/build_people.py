@@ -66,7 +66,15 @@ PAGE_CSS = """<style>
 .mg-empty p{font-size:18px}.mg-empty p+p{margin-top:12px;font-size:16px;color:var(--muted)}
 .mg-empty a{color:var(--teal)}
 .wa{background:#1f6f43!important;color:#fff!important}
+.mp-soc{display:flex;gap:16px;align-items:center}
+.mp-soc a{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans,inherit)!important;font-size:16px!important;color:var(--bur)!important}
+.mp-soc a:hover{color:var(--teal)!important}
+.mp-soc svg{width:22px;height:22px;flex:none}
 </style>"""
+
+LI_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="currentColor"/><rect x="6.2" y="9.6" width="2.6" height="8" fill="#fff"/><circle cx="7.5" cy="6.9" r="1.55" fill="#fff"/><path d="M10.9 9.6h2.5v1.15c.42-.72 1.36-1.35 2.72-1.35 2.3 0 2.88 1.5 2.88 3.5v4.7h-2.6v-4.2c0-1.05-.2-1.85-1.25-1.85-1.1 0-1.65.75-1.65 1.95v4.1h-2.6z" fill="#fff"/></svg>'
+IG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>'
+
 
 
 def strip(s):
@@ -83,6 +91,7 @@ def build(card):
     p = persons.get(name, {})
     langs = [LANG.get(l, l) for l in p.get("knowsLanguage", [])]
     email, tel, tel_show, wa = b.get("email", ""), b.get("tel", ""), b.get("telShow", ""), b.get("wa", "")
+    linkedin, instagram, homes = b.get("linkedin", ""), b.get("instagram", ""), b.get("homes", True)
     url = f"{SITE}/{slug}/"
     desc = strip(paras[0]) if paras else f"{name}, {role}, Arete & Co."
     if len(desc) > 158:
@@ -104,15 +113,32 @@ def build(card):
         direct.append(f'<div><span>Telephone</span><a data-ping="call" href="tel:{e(tel)}">{e(tel_show)}</a></div>')
     if wa:
         direct.append(f'<div><span>WhatsApp</span><a data-ping="whatsapp" href="https://wa.me/{e(wa)}" target="_blank" rel="noopener">Message {e(first)}</a></div>')
+    soc = []
+    if linkedin:
+        soc.append(f'<a data-ping="linkedin" href="{e(linkedin)}" target="_blank" rel="noopener" aria-label="{e(first)} on LinkedIn">{LI_SVG}LinkedIn</a>')
+    if instagram:
+        soc.append(f'<a data-ping="instagram" href="{e(instagram)}" target="_blank" rel="noopener" aria-label="{e(first)} on Instagram">{IG_SVG}Instagram</a>')
+    if soc:
+        direct.append(f'<div class="mp-soc">{"".join(soc)}</div>')
 
     person_ld = dict(p) if p else {"@type": "Person", "name": name, "jobTitle": role}
     person_ld.update({"@context": "https://schema.org", "url": url, "image": f"{SITE}/team/{slug}.jpg",
                       "worksFor": {"@type": "RealEstateAgent", "name": "Arete & Co", "url": SITE + "/"}})
     if email:
         person_ld["email"] = email
+    same = [u for u in (linkedin, instagram) if u]
+    if same:
+        person_ld["sameAs"] = sorted(set(person_ld.get("sameAs", []) + same))
     if tel:
         person_ld["telephone"] = tel
     person_ld.pop("@id", None)
+
+    homes_html = f"""<section class="s" id="homes" aria-labelledby="h-homes">
+  <div class="mg-head"><div><span class="kicker">Currently offering</span><h2 id="h-homes">Homes {e(first)} is marketing</h2></div><p id="mg-count"></p></div>
+  <div class="tabs" id="mg-tabs" hidden><button type="button" data-kind="sale" aria-pressed="true">For sale<span></span></button><button type="button" data-kind="let" aria-pressed="false">To let<span></span></button></div>
+  <div class="mg-grid" id="mg-grid" aria-live="polite"></div>
+  <div class="mg-empty" id="mg-empty" hidden><p>{e(first)} has no homes on the open market just now.</p><p>Much of what we handle is never advertised. Ask {e(first)} about a private search, or see our <a href="/#private-collection">Private Collection</a> and <a href="/#listings">all homes for sale and to let</a>.</p></div>
+</section>""" if homes else ""
 
     page = f"""{fonts_head.replace('<title>Property | Arete &amp; Co</title>', f'<title>{e(name)} | {e(role)} | Arete &amp; Co</title>').replace('<meta name="description" content="A home currently offered by Arete &amp; Co.">', f'<meta name="description" content="{e(desc)}">')}{styles}{PAGE_CSS}
 <link rel="canonical" href="{url}">
@@ -151,12 +177,7 @@ def build(card):
   </aside>
 </div></section>
 
-<section class="s" id="homes" aria-labelledby="h-homes">
-  <div class="mg-head"><div><span class="kicker">Currently offering</span><h2 id="h-homes">Homes {e(first)} is marketing</h2></div><p id="mg-count"></p></div>
-  <div class="tabs" id="mg-tabs" hidden><button type="button" data-kind="sale" aria-pressed="true">For sale<span></span></button><button type="button" data-kind="let" aria-pressed="false">To let<span></span></button></div>
-  <div class="mg-grid" id="mg-grid" aria-live="polite"></div>
-  <div class="mg-empty" id="mg-empty" hidden><p>{e(first)} has no homes on the open market just now.</p><p>Much of what we handle is never advertised. Ask {e(first)} about a private search, or see our <a href="/#private-collection">Private Collection</a> and <a href="/#listings">all homes for sale and to let</a>.</p></div>
-</section>
+{homes_html}
 
 <section class="s" id="enquire" aria-labelledby="h-enq">
   <div class="enq">
@@ -177,7 +198,7 @@ def build(card):
 </main>
 {foot}
 <script>{{const m=document.querySelector(".menu"),n=document.getElementById("nav");if(m&&n)m.addEventListener("click",()=>{{const o=n.classList.toggle("open");m.setAttribute("aria-expanded",o)}});}}</script>
-<script src="/people.js?v=1"></script>
+<script src="/people.js?v=2"></script>
 </body>
 </html>
 """
