@@ -62,13 +62,23 @@
       '<button type="button" class="pc-req" data-ref="' + esc(h.ref) + '">Request the private brochure</button></div></article>';
   }
 
-  var homes = [];
+  var homes = [], PAGE = 6, shown = PAGE;
+  var more = document.createElement("button");
+  more.type = "button"; more.className = "btn dark"; more.id = "pc-more"; more.style.marginTop = "26px";
+  root.insertAdjacentElement("afterend", more);
+  // Same as "For sale & to let": first six homes, then a button to show the rest.
+  function render() {
+    root.innerHTML = homes.slice(0, shown).map(card).join("");
+    more.style.display = homes.length <= shown ? "none" : "";
+    more.textContent = "Show all " + homes.length;
+  }
+  more.addEventListener("click", function () { shown = 1e6; render(); });
   fetch("offmarket.json", { cache: "no-cache" })
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (list) {
       homes = Array.isArray(list) ? list : [];
       if (!homes.length) return; // the section stays hidden until there is something to show
-      root.innerHTML = homes.map(card).join("");
+      render();
       section.hidden = false;
       var link = document.querySelector("[data-pc-link]");
       if (link) link.hidden = false;

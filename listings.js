@@ -36,6 +36,7 @@
     }).join("") : '<p class="ls-empty">Nothing to show here just now. Ask us about a private search or the Private Collection.</p>';
     var more = document.getElementById("ls-more");
     more.hidden = rows.length <= shown;
+    more.style.display = more.hidden ? "none" : ""; // .btn's display would otherwise override [hidden]
     more.textContent = "Show all " + rows.length;
   }
 
