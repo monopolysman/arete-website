@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Arete &amp; Co | Private Client Real Estate and Yachting Advisory</title>
-<meta name="description" content="Arete &amp; Co is a private client brokerage for prime real estate and yachting, with offices in London, Dubai and Abu Dhabi.">
+<title>Arete &amp; Co | Private Client Real Estate, Yachting and Aviation Advisory</title>
+<meta name="description" content="Arete &amp; Co is a private client brokerage for prime real estate, yachting and private aviation, with offices in London, Dubai and Abu Dhabi.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://plausible.io; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://uk-crm.cdns.rexsoftware.com; connect-src 'self' https://hooks.zapier.com https://plausible.io; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:title" content="Arete &amp; Co">
-<meta property="og:description" content="A new standard in the private client space. Real estate and yachting, London, Dubai and Abu Dhabi.">
+<meta property="og:description" content="A new standard in the private client space. Real estate, yachting and aviation, London, Dubai and Abu Dhabi.">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -28,7 +28,7 @@
 /* VOICE: a Mayfair private office: reserved, exact, warm. No hype.
    IDEA: the house letterhead opened out into a page. Burgundy and sand from the logo, porcelain paper, serif numerals.
    ONE BOLD MOVE: the opening statement set very large in Cormorant on burgundy, with a hairline facade drawing.
-   LAYOUT: masthead; statement; what we do (property, yachting); a numbers rule; track record; yachting; the house (team);
+   LAYOUT: masthead; statement; what we do (property, yachting); a numbers rule; track record; yachting; aviation; the house (team);
    members (brokers); enquire; footer with company details. */
 :root{--bur:#401c22;--bur-2:#4b232a;--hair:#603940;--cream:#f6f4ee;--stone:#c5c1b9;--sand:#c2b8a3;--teal:#0a4f4f;--teal-lt:#2f7471;--bg:#f6f4ee;--paper:#fcfbf8;--tint:#ede7dd;--sand-ink:#0a4f4f;
  --ink:#2c2224;--muted:#74686a;--rule:#e0d9ce;--serif:"Cormorant Garamond",Georgia,serif;--sans:Outfit,"Helvetica Neue",Arial,sans-serif}
@@ -135,6 +135,16 @@ section.s{padding-block:clamp(64px,8vw,112px) 0}
 .card dt{color:var(--stone);opacity:.75}.card dd{margin:0}
 .card svg{width:100%;height:auto;max-width:420px}
 
+/* aviation */
+.avia .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);padding-block:clamp(64px,8vw,112px);align-items:center}
+@media(max-width:860px){.avia .wrap{grid-template-columns:minmax(0,1fr)}.avia .card{order:2}}
+.avia h2{font-size:clamp(36px,4.6vw,58px);font-weight:400;margin-bottom:18px}
+.avia p{color:var(--muted);max-width:50ch}
+.avia ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+.avia li{padding-left:24px;position:relative;color:var(--muted)}
+.avia li::before{content:"";position:absolute;left:0;top:.85em;width:12px;height:1px;background:var(--teal)}
+.avia .card{border-color:var(--rule);background:var(--paper)}
+.avia .card dt{color:var(--muted);opacity:1}
 /* team */
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
 .person{background:var(--paper);padding:30px;display:grid;gap:6px;align-content:start;box-shadow:0 1px 2px rgba(64,28,34,.04),0 12px 32px rgba(64,28,34,.05);border-top:1px solid var(--teal)}
@@ -251,6 +261,7 @@ dialog button{justify-self:start}
     <a href="#listings" data-ls-link hidden>For sale &amp; to let</a>
     <a href="#asset-management">Asset management</a>
     <a href="#yachting">Yachting</a>
+    <a href="#aviation">Aviation</a>
     <a href="#track-record">Track record</a>
     <a href="#team">The team</a>
     <a href="#enquire">Enquire</a>
@@ -261,10 +272,10 @@ dialog button{justify-self:start}
 <main id="top">
 <section class="hero" aria-labelledby="h1"><div class="wrap">
   <div>
-    <span class="div">Real estate &nbsp;|&nbsp; Yachting</span>
+    <span class="div">Real estate &nbsp;|&nbsp; Yachting &nbsp;|&nbsp; Aviation</span>
     <div class="motif" aria-hidden="true"><i></i><b></b><i></i></div>
     <h1 id="h1">A new standard in the private client space.</h1>
-    <p>Arete &amp; Co advises private clients on prime homes and yachts: buying, selling, letting, managing and chartering, handled personally and with complete discretion.</p>
+    <p>Arete &amp; Co advises private clients on prime homes, yachts and private aircraft: buying, selling, letting, managing and chartering, handled personally and with complete discretion.</p>
     <div class="btns"><a class="btn light" href="#enquire">Make an enquiry</a><a class="btn ghost" href="#track-record">Our track record</a></div>
     <div class="cities"><span>London</span><span>·</span><span>Dubai</span><span>·</span><span>Abu Dhabi</span></div>
     <p class="spears">Shortlisted · Spear's 500 Property Broker of the Year 2026</p>
@@ -375,6 +386,21 @@ dialog button{justify-self:start}
   </div>
 </div></section>
 
+<section class="avia" id="aviation" aria-labelledby="h-av"><div class="wrap">
+  <div class="card">
+    <div class="motif on-light" aria-hidden="true" style="margin:0"><i></i><b></b><i></i></div><span class="kicker" style="margin:0">What we arrange</span>
+    <svg viewBox="0 0 520 110" aria-hidden="true" fill="none" stroke="#0a4f4f" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"><path d="M40 62 C 60 52, 110 48, 170 48 L 400 48 C 440 48, 470 54, 482 60 C 470 66, 440 70, 400 70 L 120 70 C 80 70, 52 68, 40 62 Z"/><path d="M466 56 C 458 52, 446 51, 436 52"/><path d="M200 70 L 268 100 L 300 100 L 262 70"/><path d="M222 48 L 270 30 L 296 30 L 270 48"/><path d="M60 58 L 30 22 L 52 22 L 96 50"/><path d="M84 52 C 92 44, 118 42, 132 46 L 132 56 L 92 58 Z"/><path d="M300 56h10M322 56h10M344 56h10M366 56h10M278 56h10M256 56h10M234 56h10M212 56h10M190 56h10" opacity=".8"/><path d="M0 104 H 520" opacity=".35"/></svg>
+    <dl><dt>Charter</dt><dd>Light, midsize and long-range jets, for single journeys or multi-leg itineraries</dd><dt>Acquisition</dt><dd>Representation from the search through to delivery</dd><dt>Sale</dt><dd>Discreet marketing to qualified buyers</dd><dt>Offices</dt><dd>London, Dubai and Abu Dhabi</dd></dl>
+  </div>
+  <div>
+    <span class="kicker">Arete &amp; Co Aviation</span>
+    <h2 id="h-av">The same discretion, in the air</h2>
+    <p>Private jet charter, acquisition and sale for the clients we already look after on land and at sea, arranged with the care and privacy of a private office.</p>
+    <ul><li>Private charter between London, Dubai, Europe and beyond, arranged around your plans</li><li>Representation when buying or selling a private aircraft</li><li>Introductions to trusted operators, management companies and financiers</li></ul>
+    <div class="btns"><a class="btn dark" href="#enquire" data-topic="Aviation">Talk to us about a flight</a></div>
+  </div>
+</div></section>
+
 <div class="wrap">
 <section class="s" id="team" aria-labelledby="h-team">
   <div class="head"><div><span class="kicker">The team</span><h2 id="h-team">Senior brokers, personally</h2></div>
@@ -412,7 +438,7 @@ dialog button{justify-self:start}
     <div><div class="motif on-light" aria-hidden="true"><i></i><b></b><i></i></div><span class="kicker">Membership enquiries</span><h2 id="h-mem">For brokers who want to build their own book</h2>
       <p style="margin-top:16px;color:var(--muted)">Arete &amp; Co is a private members brokerage. Experienced, self-employed brokers join as members and work under the Arete &amp; Co name, with the firm's brand, systems and introductions behind them.</p>
       <div class="btns"><a class="btn dark" href="#enquire" data-topic="Membership (brokers)">Enquire about membership</a></div></div>
-    <ol><li>Keep your clients and your relationships.</li><li>Work under one respected name across property and yachting.</li><li>Introductions to clients from the firm, plus the tools, reporting and support that let you spend your time with them.</li></ol>
+    <ol><li>Keep your clients and your relationships.</li><li>Work under one respected name across property, yachting and aviation.</li><li>Introductions to clients from the firm, plus the tools, reporting and support that let you spend your time with them.</li></ol>
   </div>
 </section>
 
@@ -433,7 +459,7 @@ dialog button{justify-self:start}
     <form id="enqForm" novalidate>
       <div class="row2"><label>Your name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
       <div class="row2"><label>Telephone (optional)<input name="tel" type="tel" autocomplete="tel"></label>
-        <label>I'm interested in<select name="topic" id="topic"><option>Selling a property</option><option>Buying a property</option><option>Letting a property</option><option>Renting a home</option><option>Asset management</option><option>Yachting</option><option>Membership (brokers)</option><option>Something else</option></select></label></div>
+        <label>I'm interested in<select name="topic" id="topic"><option>Selling a property</option><option>Buying a property</option><option>Letting a property</option><option>Renting a home</option><option>Asset management</option><option>Yachting</option><option>Aviation</option><option>Membership (brokers)</option><option>Something else</option></select></label></div>
       <input name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <label>Your message<textarea name="msg" placeholder="Area, budget, timing, or anything else that helps"></textarea></label>
       <p class="formnote" id="fstatus" role="status">Your message comes straight to us and is recorded in our client system so we can reply. See our <a href="legal.html#privacy">privacy notice</a>.</p>
@@ -446,7 +472,7 @@ dialog button{justify-self:start}
 
 <footer><div class="wrap">
   <div class="top"><img src="logo.png" alt="Arete &amp; Co" width="900" height="112">
-    <nav aria-label="Footer"><a href="#property">Property</a><a href="#listings" data-ls-link hidden>For sale &amp; to let</a><a href="#asset-management">Asset management</a><a href="#private-collection" data-pc-link hidden>Private Collection</a><a href="#yachting">Yachting</a><a href="#track-record">Track record</a><a href="#team">The team</a><a href="https://client.areteandco.com">Client log in</a><a href="legal.html">Legal and fees</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#complaints">Complaints</a><a class="ig" href="https://www.instagram.com/areteandco/" target="_blank" rel="noopener" aria-label="Arete &amp; Co on Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg><span>Instagram</span></a></nav></div>
+    <nav aria-label="Footer"><a href="#property">Property</a><a href="#listings" data-ls-link hidden>For sale &amp; to let</a><a href="#asset-management">Asset management</a><a href="#private-collection" data-pc-link hidden>Private Collection</a><a href="#yachting">Yachting</a><a href="#aviation">Aviation</a><a href="#track-record">Track record</a><a href="#team">The team</a><a href="https://client.areteandco.com">Client log in</a><a href="legal.html">Legal and fees</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#complaints">Complaints</a><a class="ig" href="https://www.instagram.com/areteandco/" target="_blank" rel="noopener" aria-label="Arete &amp; Co on Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg><span>Instagram</span></a></nav></div>
   <div class="legal"><span>London · Dubai · Abu Dhabi</span>
     <span>Arete &amp; Co is a trading name of Arete RE London Limited, registered in England and Wales, company number 17017938. Registered office: 51 South Audley Street, Mayfair, London W1K 2AA. VAT GB 514 9232 02. Member of the Property Redress Scheme (PRS057916) and UKALA (24877), with client money protection: <a href="https://www.areteandco.com/ukala-cmp-certificate.pdf" style="color:inherit">certificate</a>. ICO ZC139482. HMRC AML supervision XFML00000220576.</span>
     <span>Trading address: Office 3, 51 South Audley Street, Mayfair, London W1K 2AA · <a href="legal.html#tenant-fees" style="color:inherit">Tenant fees</a> · <a href="legal.html#renters-rights" style="color:inherit">Renters' Rights Act</a></span></div>

@@ -15,7 +15,7 @@
   if (!("IntersectionObserver" in window)) return;
   var NAMES = {
     property: "Property", "private-collection": "Private Collection", "asset-management": "Asset management",
-    "track-record": "Track record", yachting: "Yachting", team: "The team", members: "Membership",
+    "track-record": "Track record", yachting: "Yachting", aviation: "Aviation", team: "The team", members: "Membership",
     "private-list": "Private list", enquire: "Enquire"
   };
   var seen = {}, timers = {};
