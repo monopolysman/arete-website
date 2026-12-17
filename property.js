@@ -36,9 +36,25 @@
       h.available ? "Available " + new Date(h.available + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : ""].filter(Boolean);
     var imgs = h.images || [];
 
-    document.title = h.road + ", " + h.area + " | " + h.price + " | Arete & Co";
+    document.title = h.seoTitle || (h.road + ", " + h.area + " | " + h.price + " | Arete & Co");
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute("content", (sale ? "For sale: " : "To let: ") + [plural(h.beds, "bedroom"), "home on " + h.road + ", " + h.area + ", " + h.price].filter(Boolean).join(" ") + ". Arete & Co.");
+    var metaDesc = h.seoDescription || ((sale ? "For sale: " : "To let: ") + [plural(h.beds, "bedroom"), "home on " + h.road + ", " + h.area + ", " + h.price].filter(Boolean).join(" ") + ". Arete & Co.");
+    if (md) md.setAttribute("content", metaDesc);
+    // Search engines: canonical link and structured data for this listing (road and district only, never a house number)
+    var canon = document.querySelector('link[rel="canonical"]') || document.head.appendChild(Object.assign(document.createElement("link"), { rel: "canonical" }));
+    canon.href = "https://www.areteandco.com/property.html?id=" + h.id;
+    var ld = document.createElement("script"); ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({
+      "@context": "https://schema.org", "@type": "RealEstateListing", name: document.title, description: metaDesc, url: canon.href,
+      image: (h.images || []).slice(0, 6),
+      offers: { "@type": "Offer", price: String(h.price).replace(/[^0-9.]/g, "") || undefined, priceCurrency: "GBP",
+        businessFunction: sale ? "http://purl.org/goodrelations/v1#Sell" : "http://purl.org/goodrelations/v1#LeaseOut",
+        seller: { "@type": "RealEstateAgent", name: "Arete & Co", url: "https://www.areteandco.com" } },
+      about: { "@type": "Accommodation", numberOfBedrooms: h.beds || undefined, numberOfBathroomsTotal: h.baths || undefined,
+        floorSize: h.sqft ? { "@type": "QuantitativeValue", value: h.sqft, unitCode: "FTK" } : undefined,
+        address: { "@type": "PostalAddress", streetAddress: h.road, addressLocality: h.area, postalCode: h.district, addressRegion: "London", addressCountry: "GB" } }
+    });
+    document.head.appendChild(ld);
 
     var waHello = "Hello " + first + ", I'm interested in " + about + " on the Arete & Co website: " + url;
     var mailHello = "mailto:" + b.email + "?cc=ae@areteandco.com&subject=" + encodeURIComponent("Enquiry: " + h.road + ", " + h.area) + "&body=" + encodeURIComponent("Hello " + first + ",\n\nI'm interested in " + about + ".\n" + url + "\n\n");
@@ -46,7 +62,7 @@
     root.innerHTML =
       '<a class="pp-back" href="/#listings">← All homes ' + (sale ? "for sale" : "to let") + "</a>" +
       '<div class="pp-gal">' +
-        '<div class="pp-track" id="pptrack">' + imgs.map(function (u, i) { return '<img src="' + esc(u) + '" alt="' + esc(h.road) + ", photograph " + (i + 1) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async">'; }).join("") + "</div>" +
+        '<div class="pp-track" id="pptrack">' + imgs.map(function (u, i) { return '<img src="' + esc(u) + '" alt="' + esc((h.imageAlts || [])[i] || (h.road + ", photograph " + (i + 1))) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async">'; }).join("") + "</div>" +
         (imgs.length > 1 ? '<button type="button" class="pp-nav pp-prev" aria-label="Previous photograph">‹</button><button type="button" class="pp-nav pp-next" aria-label="Next photograph">›</button><span class="pp-count" id="ppcount">1 / ' + imgs.length + "</span>" : "") +
       "</div>" +
       (imgs.length > 1 ? '<div class="pp-thumbs" id="ppthumbs">' + imgs.map(function (u, i) { return '<button type="button" aria-label="Photograph ' + (i + 1) + '"' + (i ? "" : ' aria-current="true"') + '><img src="' + esc(u) + '" alt="" loading="lazy"></button>'; }).join("") + "</div>" : "") +
