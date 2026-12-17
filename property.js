@@ -64,8 +64,10 @@
       '<div class="pp-gal">' +
         '<div class="pp-track" id="pptrack">' + imgs.map(function (u, i) { return '<img src="' + esc(u) + '" alt="' + esc((h.imageAlts || [])[i] || (h.road + ", photograph " + (i + 1))) + '"' + (i ? ' loading="lazy"' : "") + ' decoding="async">'; }).join("") + "</div>" +
         (imgs.length > 1 ? '<button type="button" class="pp-nav pp-prev" aria-label="Previous photograph">‹</button><button type="button" class="pp-nav pp-next" aria-label="Next photograph">›</button><span class="pp-count" id="ppcount">1 / ' + imgs.length + "</span>" : "") +
+        '<span class="pp-staged" id="ppstaged" hidden style="position:absolute;left:12px;bottom:12px;background:rgba(46,19,24,.78);color:#fff;font-size:12px;letter-spacing:.04em;padding:4px 10px;border-radius:999px">Virtually staged</span>' +
       "</div>" +
       (imgs.length > 1 ? '<div class="pp-thumbs" id="ppthumbs">' + imgs.map(function (u, i) { return '<button type="button" aria-label="Photograph ' + (i + 1) + '"' + (i ? "" : ' aria-current="true"') + '><img src="' + esc(u) + '" alt="" loading="lazy"></button>'; }).join("") + "</div>" : "") +
+      (h.imageNote ? '<p class="pp-imgnote" style="font-size:13px;line-height:1.5;opacity:.75;margin:10px 0 0">' + esc(h.imageNote) + "</p>" : "") +
       '<div class="pp-grid"><div>' +
         '<span class="kicker">' + esc(label) + "</span>" +
         "<h1>" + esc(h.road) + "</h1>" +
@@ -107,11 +109,15 @@
     var track = document.getElementById("pptrack"), count = document.getElementById("ppcount"), thumbs = document.getElementById("ppthumbs");
     function cur() { return Math.round(track.scrollLeft / Math.max(track.clientWidth, 1)); }
     function go(i) { track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" }); }
+    var stagedTag = document.getElementById("ppstaged");
+    function markStaged(i) { if (stagedTag) stagedTag.hidden = !/virtually staged/i.test((h.imageAlts || [])[i] || ""); }
+    markStaged(0);
     if (count) {
       root.querySelector(".pp-prev").addEventListener("click", function () { go(Math.max(0, cur() - 1)); });
       root.querySelector(".pp-next").addEventListener("click", function () { go(Math.min(imgs.length - 1, cur() + 1)); });
       track.addEventListener("scroll", function () {
         var i = cur(); count.textContent = (i + 1) + " / " + imgs.length;
+        markStaged(i);
         Array.prototype.forEach.call(thumbs.children, function (t, j) { t.setAttribute("aria-current", j === i ? "true" : "false"); });
       }, { passive: true });
       Array.prototype.forEach.call(thumbs.children, function (t, j) { t.addEventListener("click", function () { go(j); }); });

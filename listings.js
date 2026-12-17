@@ -28,7 +28,8 @@
     document.getElementById("ls-count").textContent = rows.length + (rows.length === 1 ? " home" : " homes");
     grid.innerHTML = rows.length ? rows.slice(0, shown).map(function (h) {
       return '<article class="ls-card"><a class="ls-open" href="/property.html?id=' + encodeURIComponent(h.id) + '">' +
-        '<span class="ls-ph"><img src="' + esc(h.images[0]) + '" alt="" loading="lazy" decoding="async"><span class="ls-tag">' + (h.kind === "sale" ? "For sale" : "To let") + "</span></span>" +
+        '<span class="ls-ph"><img src="' + esc(h.images[0]) + '" alt="" loading="lazy" decoding="async"><span class="ls-tag">' + (h.kind === "sale" ? "For sale" : "To let") + "</span>" +
+        (h.imageNote ? '<span style="position:absolute;right:10px;bottom:10px;background:rgba(46,19,24,.78);color:#fff;font-size:11px;letter-spacing:.04em;padding:3px 9px;border-radius:999px">Virtually staged</span>' : "") + "</span>" +
         '<span class="ls-body"><span class="pc-area">' + esc(h.area) + " · " + esc(h.district) + "</span>" +
         "<h3>" + esc(h.road) + "</h3>" +
         '<span class="pc-price">' + esc(h.price) + "</span>" +
