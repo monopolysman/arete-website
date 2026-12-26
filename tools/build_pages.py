@@ -120,7 +120,7 @@ for f,(t,d,b) in PAGES.items():
 <script>if(window.top!==window.self){{document.documentElement.style.display="none";try{{window.top.location=window.location.href}}catch(e){{}}}}</script>
 {css}{EXTRA}
 <script defer src="/analytics.js"></script>
-<link rel="stylesheet" href="type.css?v=1">
+<link rel="stylesheet" href="type.css?v=2">
 </head>
 <body>
 {mast}

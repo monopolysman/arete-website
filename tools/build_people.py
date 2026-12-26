@@ -86,6 +86,7 @@ def build(card):
     name = strip(re.search(r"<h3>(.*?)</h3>", card).group(1))
     role = strip(re.search(r'<span class="role">(.*?)</span>', card).group(1))
     paras = re.findall(r"<p>(.*?)</p>", card, re.S)  # kept as written in index.html
+    award = (re.search(r'<img class="award"[^>]*>', card) or [""])[0]  # badge kept as written in index.html
     first = name.split()[0]
     b = agents.get(slug, {})
     p = persons.get(name, {})
@@ -149,7 +150,7 @@ def build(card):
 <meta property="og:image" content="{SITE}/team/{slug}.jpg">
 <script type="application/ld+json">{json.dumps(person_ld, ensure_ascii=False)}</script>
 <script defer src="/analytics.js"></script>
-<link rel="stylesheet" href="/type.css?v=1">
+<link rel="stylesheet" href="/type.css?v=2">
 </head>
 <body data-broker="{slug}" data-first="{e(first)}" data-name="{e(name)}">
 {mast}
@@ -170,7 +171,7 @@ def build(card):
 <div class="wrap">
 <section class="s" aria-labelledby="h-about"><div class="mp-about">
   <div class="mp-bio"><span class="kicker">About</span><h2 id="h-about">{e(first)}, personally</h2>
-    {"".join(f"<p>{x}</p>" for x in paras)}
+    {"".join(f"<p>{x}</p>" for x in paras)}{award}
   </div>
   <aside class="mp-direct" aria-label="Contact {e(first)}">
     {"".join(direct)}

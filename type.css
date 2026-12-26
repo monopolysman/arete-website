@@ -13,3 +13,8 @@ h3,.tr .w b,.steps b,.ft tbody th,.pp-agent b,.direct a,.mp-direct a{font-family
 .direct a,.mp-direct a{font-size:19px}.pp-agent b{font-size:19px}.pc-price{font-family:var(--small-serif);font-size:19px}.pp .pc-price{font-size:22px}
 /* Small labels: plain words, not widely spaced capitals */
 .kicker,.hero .div,.hero .cities,.hero .spears,.mp-langs{text-transform:none;letter-spacing:0;font-size:16px;font-weight:400}
+/* Phones and tablets: the house sits directly above the wording, centred on it */
+@media(max-width:820px){.hero .wrap>svg{width:240px;margin-left:-8px;justify-self:start}.hero .div{display:block;width:224px;text-align:center;white-space:nowrap}.hero .div+.motif{width:224px;justify-content:center;gap:14px}.hero .div+.motif i{flex:1}}
+/* Spear's finalist badge, shown as Spear's supplied it */
+.award{display:block;width:150px;height:auto;margin-top:18px}
+.mp-bio .award{width:200px;margin-top:26px}
