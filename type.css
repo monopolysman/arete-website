@@ -1,0 +1,15 @@
+/* The site's typefaces. Libre Caslon for headings, Cabin, in the tradition of Gill Sans, for text. Both are open licence and served from here. */
+@font-face{font-family:"Caslon Display";font-weight:400;font-display:swap;src:url(fonts/libre-caslon-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Caslon Text";font-weight:400;font-display:swap;src:url(fonts/libre-caslon-text-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Cabin;font-weight:300 400;font-display:swap;src:url(fonts/cabin-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Cabin;font-weight:500 700;font-display:swap;src:url(fonts/cabin-latin-500-normal.woff2) format("woff2")}
+:root{--muted:#5c5052;--serif:"Caslon Display",Georgia,serif;--small-serif:"Caslon Text",Georgia,serif;--sans:Cabin,"Gill Sans",Arial,sans-serif}
+h1,h2,h3{font-weight:400!important;letter-spacing:-.005em}
+.hero h1{font-size:clamp(44px,6.8vw,94px);line-height:1.02}
+/* Caslon Display is too fine at small sizes, so smaller headings use the sturdier text cut */
+h3,.tr .w b,.steps b,.ft tbody th,.pp-agent b,.direct a,.mp-direct a{font-family:var(--small-serif)!important;font-weight:400!important}
+.pillars h3,.am h3,.person h3,.pc-body h3,.ls-body h3,.pp-card h3{font-size:22px;line-height:1.25}
+.tr .w b,.steps b,.ft tbody th{font-size:18px;line-height:1.35}
+.direct a,.mp-direct a{font-size:19px}.pp-agent b{font-size:19px}.pc-price{font-family:var(--small-serif);font-size:19px}.pp .pc-price{font-size:22px}
+/* Small labels: plain words, not widely spaced capitals */
+.kicker,.hero .div,.hero .cities,.hero .spears,.mp-langs{text-transform:none;letter-spacing:0;font-size:16px;font-weight:400}

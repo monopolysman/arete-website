@@ -149,6 +149,7 @@ def build(card):
 <meta property="og:image" content="{SITE}/team/{slug}.jpg">
 <script type="application/ld+json">{json.dumps(person_ld, ensure_ascii=False)}</script>
 <script defer src="/analytics.js"></script>
+<link rel="stylesheet" href="/type.css?v=1">
 </head>
 <body data-broker="{slug}" data-first="{e(first)}" data-name="{e(name)}">
 {mast}

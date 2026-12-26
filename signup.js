@@ -21,13 +21,13 @@
 
   var css =
     ".pl{--pl-ink:" + (dark ? "#f6f4ee" : "#2c2224") + ";--pl-muted:" + (dark ? "#c5c1b9" : "#74686a") + ";--pl-rule:" + (dark ? "rgba(246,244,238,.22)" : "#e0d9ce") +
-    ";--pl-line:" + (dark ? "#3f8a86" : "#2f7471") + ";--pl-btn:" + (dark ? "#f6f4ee" : "#401c22") + ";--pl-btn-ink:" + (dark ? "#10293d" : "#f6f4ee") + ";color:var(--pl-ink);font-family:Outfit,'Helvetica Neue',Arial,sans-serif;font-weight:300}" +
-    ".pl h2,.pl h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.1;margin:0 0 8px}" +
+    ";--pl-line:" + (dark ? "#3f8a86" : "#2f7471") + ";--pl-btn:" + (dark ? "#f6f4ee" : "#401c22") + ";--pl-btn-ink:" + (dark ? "#10293d" : "#f6f4ee") + ";color:var(--pl-ink);font-family:Cabin,'Gill Sans',Arial,sans-serif;font-weight:300}" +
+    ".pl h2,.pl h3{font-family:'Caslon Display',Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 8px}" +
     ".pl p{margin:0 0 14px;color:var(--pl-muted);font-size:15px;line-height:1.6;max-width:52ch}" +
     ".pl form{display:grid;gap:12px}" +
     ".pl .r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.pl .r2{grid-template-columns:1fr}}" +
     ".pl label.f{display:grid;gap:5px;font-size:13px;color:var(--pl-muted)}" +
-    ".pl input[type=text],.pl input[type=email]{font:300 16px Outfit,Arial,sans-serif;color:var(--pl-ink);background:transparent;border:0;border-bottom:1px solid var(--pl-rule);padding:8px 0;border-radius:0}" +
+    ".pl input[type=text],.pl input[type=email]{font:300 16px Cabin,Arial,sans-serif;color:var(--pl-ink);background:transparent;border:0;border-bottom:1px solid var(--pl-rule);padding:8px 0;border-radius:0}" +
     ".pl input[type=text]:focus,.pl input[type=email]:focus{outline:none;border-color:var(--pl-line)}" +
     ".pl fieldset{border:0;padding:0;margin:4px 0 0}.pl legend{font-size:13px;color:var(--pl-muted);margin-bottom:8px;padding:0}" +
     ".pl .chips{display:flex;flex-wrap:wrap;gap:8px}" +
@@ -38,13 +38,13 @@
     ".pl .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--pl-muted)}.pl .consent input{-webkit-appearance:checkbox;appearance:auto;width:16px;height:16px;min-height:0;flex:none;margin:3px 0 0;padding:0;accent-color:var(--pl-line)}" +
     ".pl .consent a{color:inherit}" +
     ".pl .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}" +
-    ".pl button.go{justify-self:start;min-height:46px;padding:11px 24px;border-radius:999px;border:0;background:var(--pl-btn);color:var(--pl-btn-ink);font:400 15px Outfit,Arial,sans-serif;letter-spacing:.02em;cursor:pointer}" +
+    ".pl button.go{justify-self:start;min-height:46px;padding:11px 24px;border-radius:999px;border:0;background:var(--pl-btn);color:var(--pl-btn-ink);font:400 15px Cabin,Arial,sans-serif;letter-spacing:.02em;cursor:pointer}" +
     ".pl button.go[disabled]{opacity:.6;cursor:default}" +
     ".pl .msg{font-size:14px;min-height:1.4em;margin:0;color:var(--pl-muted)}.pl .msg.err{color:" + (dark ? "#f0b8b8" : "#8a2a2a") + "}" +
     ".pl .done h3{margin-bottom:6px}" +
     ".pl-panel{position:fixed;right:24px;bottom:24px;z-index:60;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;background:#fcfbf8;border:1px solid #e0d9ce;border-top:2px solid #2f7471;padding:26px 26px 22px;box-shadow:0 18px 50px rgba(44,34,36,.16);transform:translateY(16px);opacity:0;transition:transform .35s ease,opacity .35s ease}" +
     ".pl-panel.show{transform:none;opacity:1}" +
-    ".pl-panel .x{position:absolute;top:10px;right:12px;background:none;border:0;font:300 26px/1 Outfit,Arial,sans-serif;color:#74686a;cursor:pointer;padding:4px 8px}" +
+    ".pl-panel .x{position:absolute;top:10px;right:12px;background:none;border:0;font:300 26px/1 Cabin,Arial,sans-serif;color:#74686a;cursor:pointer;padding:4px 8px}" +
     ".pl-panel h3{font-size:28px}.pl-panel.mini{padding:18px 20px}.pl-panel.mini h3{font-size:22px;margin:0 0 4px}.pl-panel.mini p{font-size:14px;margin:0 0 12px}.pl-panel.mini .go{min-height:40px;padding:8px 18px}" +
     "@media(max-width:560px){.pl-panel{right:16px;left:16px;bottom:16px;width:auto;padding:22px 20px 18px}}" +
     "@media(prefers-reduced-motion:reduce){.pl-panel{transition:none}}";

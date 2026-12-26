@@ -13,22 +13,14 @@
 <meta name="theme-color" content="#401C22">
 <script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location=window.location.href}catch(e){}}</script>
 <style>
-@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300;font-display:swap;src:url(/fonts/cormorant-garamond-latin-300-normal.woff2) format("woff2")}
-@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2")}
-@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:Outfit;font-style:normal;font-weight:300;font-display:swap;src:url(/fonts/outfit-latin-300-normal.woff2) format("woff2")}
-@font-face{font-family:Outfit;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/outfit-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Outfit;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/outfit-latin-500-normal.woff2) format("woff2")}
 
 /* VOICE: a Mayfair private office: reserved, exact, warm. No hype.
    IDEA: the house letterhead opened out into a page. Burgundy and sand from the logo, porcelain paper, serif numerals.
-   ONE BOLD MOVE: the opening statement set very large in Cormorant on burgundy, with a hairline facade drawing.
+   ONE BOLD MOVE: the opening statement set very large in Caslon on burgundy, with a hairline facade drawing.
    LAYOUT: masthead; statement; what we do (property, yachting); a numbers rule; track record; yachting; the house (team);
    members (brokers); enquire; footer with company details. */
 :root{--bur:#401c22;--bur-2:#4b232a;--hair:#603940;--cream:#f6f4ee;--stone:#c5c1b9;--sand:#c2b8a3;--teal:#0a4f4f;--teal-lt:#2f7471;--bg:#f6f4ee;--paper:#fcfbf8;--tint:#ede7dd;--sand-ink:#0a4f4f;
- --ink:#2c2224;--muted:#74686a;--rule:#e0d9ce;--serif:"Cormorant Garamond",Georgia,serif;--sans:Outfit,"Helvetica Neue",Arial,sans-serif}
+ --ink:#2c2224;--muted:#74686a;--rule:#e0d9ce;--serif:Georgia,serif;--sans:"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -239,19 +231,19 @@ dialog button{justify-self:start}
 .pp-count{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:4px 10px;border-radius:999px}
 .pp-thumbs{display:flex;gap:8px;overflow-x:auto;margin:10px 0 0;padding-bottom:4px}.pp-thumbs button{flex:0 0 88px;height:60px;border:0;padding:0;border-radius:6px;overflow:hidden;cursor:pointer;opacity:.7;background:var(--tint)}.pp-thumbs button[aria-current=true]{opacity:1;outline:2px solid var(--bur-ink,#401C22)}.pp-thumbs img{width:100%;height:100%;object-fit:cover}
 .pp-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;margin-top:34px;align-items:start}
-.pp h1{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1.05;margin:6px 0 10px}
+.pp h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1.05;margin:6px 0 10px}
 .pp .pc-price{font-size:26px;margin:0 0 14px}.pp-desc{white-space:pre-line;line-height:1.75}.pp-desc p{margin:0 0 1em}
-.pp h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:30px;margin:38px 0 14px}
+.pp h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:38px 0 14px}
 .pp-key{margin:0;border-top:1px solid var(--rule)}.pp-key div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}.pp-key dt{color:var(--muted)}.pp-key dd{margin:0;font-weight:400}.pp-key a{color:var(--teal)}
 .pp-fp img{max-width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff;margin:0 0 14px}
 .pp-side{position:sticky;top:96px;display:grid;gap:16px}
 .pp-card{background:var(--paper,#fff);border:1px solid var(--rule);border-radius:14px;padding:22px}
 .pp-agent{display:flex;gap:14px;align-items:center;margin-bottom:16px}.pp-agent img{width:64px;height:64px;border-radius:999px;object-fit:cover;background:var(--tint)}
-.pp-agent b{display:block;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:500;line-height:1.1}.pp-agent span{font-size:14px;color:var(--muted)}
+.pp-agent b{display:block;font-family:var(--serif);font-size:24px;font-weight:500;line-height:1.1}.pp-agent span{font-size:14px;color:var(--muted)}
 .pp-acts{display:grid;gap:8px}.pp-acts a{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
 .pp-wa{background:#1f6f43!important;color:#fff!important;box-shadow:none!important}
 .pp-card form label{display:block;font-size:13px;margin:0 0 10px}.pp-card form input,.pp-card form textarea,.pp-card form select{display:block;width:100%;margin-top:4px;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:#fff;box-sizing:border-box}
-.pp-card form textarea{min-height:96px;resize:vertical}.pp-card h3{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:26px;margin:0 0 12px}
+.pp-card form textarea{min-height:96px;resize:vertical}.pp-card h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:0 0 12px}
 .pp-note{font-size:12.5px;color:var(--muted);margin:8px 0 0}.pp-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.pp-btns .btn{width:100%;justify-content:center}
 .pp-missing{padding:80px 0;text-align:center}
 .pp-mbar{display:none}
@@ -261,6 +253,7 @@ dialog button{justify-self:start}
  .pp{padding-bottom:110px}}
 </style>
 <script defer src="/analytics.js"></script>
+<link rel="stylesheet" href="/type.css?v=1">
 </head>
 <body>
 <header class="mast"><div class="wrap">
@@ -282,7 +275,7 @@ dialog button{justify-self:start}
 <div class="pp-mbar" id="ppbar" hidden></div>
 <footer><div class="wrap">
   <div class="top"><img src="/logo.png" alt="Arete &amp; Co" width="900" height="112">
-    <nav aria-label="Footer"><a href="/#property">Property</a><a href="/#listings" data-ls-link hidden>For sale &amp; to let</a><a href="/#asset-management">Asset management</a><a href="/#private-collection" data-pc-link hidden>Private Collection</a><a href="/#yachting">Yachting</a><a href="/#track-record">Track record</a><a href="/#team">The team</a><a href="https://client.areteandco.com">Client log in</a><a href="https://client.areteandco.com/members/">Member log in</a><a href="/legal.html">Legal and fees</a><a href="/legal.html#privacy">Privacy</a><a href="/legal.html#complaints">Complaints</a><a class="ig" href="https://www.instagram.com/areteand.co/" target="_blank" rel="noopener" aria-label="Arete &amp; Co on Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg><span>Instagram</span></a></nav></div>
+    <nav aria-label="Footer"><a href="/#property">Property</a><a href="/#listings" data-ls-link hidden>For sale &amp; to let</a><a href="/#asset-management">Asset management</a><a href="/#private-collection" data-pc-link hidden>Private Collection</a><a href="/#yachting">Yachting</a><a href="/#track-record">Track record</a><a href="/#team">The team</a><a href="https://client.areteandco.com">Client log in</a><a href="https://client.areteandco.com/members/">Member log in</a><a href="/legal.html">Legal and fees</a><a href="/legal.html#privacy">Privacy</a><a href="/legal.html#complaints">Complaints</a><a href="/landlords.html">Landlords</a><a href="/valuation.html">Valuations</a><a href="/areas.html">Area guides</a><a href="/join.html">Join as a broker</a><a class="ig" href="https://www.instagram.com/areteand.co/" target="_blank" rel="noopener" aria-label="Arete &amp; Co on Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg><span>Instagram</span></a></nav></div>
   <div class="legal"><span>London · Dubai · Abu Dhabi</span>
     <span>Arete &amp; Co is a trading name of Arete RE London Limited, registered in England and Wales, company number 17017938. Registered office: 51 South Audley Street, Mayfair, London W1K 2AA. VAT GB 514 9232 02. Member of the Property Redress Scheme (PRS057916) and UKALA (24877), with client money protection: <a href="https://www.areteandco.com/ukala-cmp-certificate.pdf" style="color:inherit">certificate</a>. ICO ZC139482. HMRC AML supervision XFML00000220576.</span>
     <span>Trading address: Office 3, 51 South Audley Street, Mayfair, London W1K 2AA · <a href="/legal.html#tenant-fees" style="color:inherit">Tenant fees</a> · <a href="/legal.html#renters-rights" style="color:inherit">Renters' Rights Act</a></span></div>
