@@ -36,17 +36,18 @@
     var facts = [plural(h.beds, "bedroom"), plural(h.baths, "bathroom"), h.sqft ? h.sqft.toLocaleString("en-GB") + " sq ft" : "", h.tenure || "",
       h.available ? "Available " + new Date(h.available + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : ""].filter(Boolean);
     var imgs = h.images || [];
+    var uae = h.country === "AE"; // UAE homes: dirham prices, a Dubai advertising permit, and no UK council tax or EPC
     // Key information: the same set on every home. Values come from details.json; anything not held yet says so.
     var k = (res[2] || {})[String(h.id)] || {};
     var ten = k.tenure || h.tenure, held = !ten || !/^freehold$/i.test(ten);
     var info = [[sale ? "Price" : "Rent", h.price]].concat(sale
-      ? [["Tenure", ten]].concat(held ? [["Lease", k.lease], ["Service charge", k.serviceCharge], ["Ground rent", k.groundRent]] : [])
+      ? [["Tenure", ten]].concat(held && !uae ? [["Lease", k.lease], ["Service charge", k.serviceCharge], ["Ground rent", k.groundRent]] : [])
       : [["Deposit", k.deposit], ["Furnishing", k.furnishing]],
-      [["Council tax band", k.councilTax], ["Energy rating (EPC)", k.epc], ["Parking", k.parking], ["Utilities and broadband", k.utilities]]);
+      uae ? [["Furnishing", k.furnishing], ["Parking", k.parking], ["Service charge", k.serviceCharge], ["Advertising permit", k.permit]] : [["Council tax band", k.councilTax], ["Energy rating (EPC)", k.epc], ["Parking", k.parking], ["Utilities and broadband", k.utilities]]);
 
     document.title = h.seoTitle || (h.road + ", " + h.area + " | " + h.price + " | Arete & Co");
     var md = document.querySelector('meta[name="description"]');
-    var metaDesc = h.seoDescription || ((sale ? "For sale: " : "To let: ") + [plural(h.beds, "bedroom"), "home on " + h.road + ", " + h.area + ", " + h.price].filter(Boolean).join(" ") + ". Arete & Co.");
+    var metaDesc = h.seoDescription || ((sale ? "For sale: " : "To let: ") + [plural(h.beds, "bedroom"), (uae ? "home at " : "home on ") + h.road + ", " + h.area + ", " + h.price].filter(Boolean).join(" ") + ". Arete & Co.");
     if (md) md.setAttribute("content", metaDesc);
     // Search engines: canonical link and structured data for this listing (road and district only, never a house number)
     var canon = document.querySelector('link[rel="canonical"]') || document.head.appendChild(Object.assign(document.createElement("link"), { rel: "canonical" }));
@@ -55,12 +56,12 @@
     ld.textContent = JSON.stringify({
       "@context": "https://schema.org", "@type": "RealEstateListing", name: document.title, description: metaDesc, url: canon.href,
       image: (h.images || []).slice(0, 6),
-      offers: { "@type": "Offer", price: String(h.price).replace(/[^0-9.]/g, "") || undefined, priceCurrency: "GBP",
+      offers: { "@type": "Offer", price: String(h.price).replace(/[^0-9.]/g, "") || undefined, priceCurrency: uae ? "AED" : "GBP",
         businessFunction: sale ? "http://purl.org/goodrelations/v1#Sell" : "http://purl.org/goodrelations/v1#LeaseOut",
         seller: { "@type": "RealEstateAgent", name: "Arete & Co", url: "https://www.areteandco.com" } },
       about: { "@type": "Accommodation", numberOfBedrooms: h.beds || undefined, numberOfBathroomsTotal: h.baths || undefined,
         floorSize: h.sqft ? { "@type": "QuantitativeValue", value: h.sqft, unitCode: "FTK" } : undefined,
-        address: { "@type": "PostalAddress", streetAddress: h.road, addressLocality: h.area, postalCode: h.district, addressRegion: "London", addressCountry: "GB" } }
+        address: { "@type": "PostalAddress", streetAddress: h.road, addressLocality: h.area, postalCode: uae ? undefined : h.district, addressRegion: uae ? h.district : "London", addressCountry: uae ? "AE" : "GB" } }
     });
     document.head.appendChild(ld);
 

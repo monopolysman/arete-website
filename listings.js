@@ -18,6 +18,7 @@
   function amount(p) {
     var m = String(p || "").replace(/,/g, "").match(/\d+(\.\d+)?/);
     var v = m ? +m[0] : 0;
+    if (/AED/.test(p)) v = v / 5; // rough sterling value, only used to put homes in price order
     return /a week/.test(p) ? v * 52 / 12 : v;
   }
 
