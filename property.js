@@ -17,7 +17,8 @@
 
   Promise.all([
     fetch("/listings.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : []; }),
-    fetch("/agents.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+    fetch("/agents.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+    fetch("/details.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
   ]).then(function (res) {
     var h = (res[0] || []).filter(function (x) { return String(x.id) === String(id); })[0];
     if (!h) return missing();
@@ -35,6 +36,13 @@
     var facts = [plural(h.beds, "bedroom"), plural(h.baths, "bathroom"), h.sqft ? h.sqft.toLocaleString("en-GB") + " sq ft" : "", h.tenure || "",
       h.available ? "Available " + new Date(h.available + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : ""].filter(Boolean);
     var imgs = h.images || [];
+    // Key information: the same set on every home. Values come from details.json; anything not held yet says so.
+    var k = (res[2] || {})[String(h.id)] || {};
+    var ten = k.tenure || h.tenure, held = !ten || !/^freehold$/i.test(ten);
+    var info = [[sale ? "Price" : "Rent", h.price]].concat(sale
+      ? [["Tenure", ten]].concat(held ? [["Lease", k.lease], ["Service charge", k.serviceCharge], ["Ground rent", k.groundRent]] : [])
+      : [["Deposit", k.deposit], ["Furnishing", k.furnishing]],
+      [["Council tax band", k.councilTax], ["Energy rating (EPC)", k.epc], ["Parking", k.parking], ["Utilities and broadband", k.utilities]]);
 
     document.title = h.seoTitle || (h.road + ", " + h.area + " | " + h.price + " | Arete & Co");
     var md = document.querySelector('meta[name="description"]');
@@ -76,6 +84,7 @@
         (h.heading && h.description ? '<p style="font-size:19px;line-height:1.6;margin:22px 0 0">' + esc(h.heading) + "</p>" : "") +
         "<h2>About this home</h2>" +
         '<div class="pp-desc">' + esc(h.description || h.heading || "") + "</div>" +
+        '<h2>Key information</h2><dl class="pp-key">' + info.map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + (r[1] ? esc(r[1]) : '<a href="#ppform">Ask us</a>') + "</dd></div>"; }).join("") + "</dl>" +
         ((h.floorplans || []).length ? '<h2>Floorplan</h2><div class="pp-fp">' + h.floorplans.map(function (u) { return '<img src="' + esc(u) + '" alt="Floorplan, ' + esc(h.road) + '" loading="lazy">'; }).join("") + "</div>" : "") +
         '<p class="pc-foot" style="margin-top:28px">' + (sale ? "Asking price" : "Rent") + " as shown. Particulars are a guide only and do not form part of any contract. Exact address shared on enquiry.</p>" +
       "</div>" +

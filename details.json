@@ -1,0 +1,15 @@
+{
+ "_note": "Key facts for each home, by Rex listing id, shown under Key information on its page. Fill from Rex. Anything left out shows as 'Ask us'. Fields: councilTax, epc, tenure, lease, serviceCharge, groundRent, deposit, furnishing, parking, utilities.",
+ "858446": {"lease": "Approximately 150 years remaining"},
+ "858447": {"epc": "B", "parking": "Underground"},
+ "858472": {"councilTax": "F (Westminster)"},
+ "859682": {"epc": "B", "parking": "Underground"},
+ "859691": {"furnishing": "Furnished or unfurnished"},
+ "859918": {"councilTax": "H", "epc": "C"},
+ "863606": {"furnishing": "Furnished"},
+ "863608": {"furnishing": "Furnished"},
+ "863611": {"furnishing": "Furnished"},
+ "863638": {"furnishing": "Furnished"},
+ "863639": {"furnishing": "Furnished"},
+ "863641": {"furnishing": "Furnished"}
+}
