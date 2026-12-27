@@ -19,7 +19,11 @@
     fetch("/listings.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : []; }),
     fetch("/agents.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
     fetch("/details.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
-  ]).then(function (res) {
+  ]).then(function (res) { // if Rex is down, swap in our own copies of the photos (photos.js)
+    var x = (res[0] || []).filter(function (l) { return String(l.id) === String(id); })[0];
+    if (!x || !window.areteLocalPhotos) return res;
+    return window.areteLocalPhotos(x).then(function (ours) { if (ours) { x.images = ours; x.imageAlts = null; } return res; });
+  }).then(function (res) {
     var h = (res[0] || []).filter(function (x) { return String(x.id) === String(id); })[0];
     if (!h) return missing();
     var A = res[1] || {}, brokers = A.brokers || {};
@@ -54,7 +58,7 @@
     var ld = document.createElement("script"); ld.type = "application/ld+json";
     ld.textContent = JSON.stringify({
       "@context": "https://schema.org", "@type": "RealEstateListing", name: document.title, description: metaDesc, url: canon.href,
-      image: (h.images || []).slice(0, 6),
+      image: (h.images || []).slice(0, 6).map(function (u) { return new URL(u, location.origin).href; }),
       offers: { "@type": "Offer", price: String(h.price).replace(/[^0-9.]/g, "") || undefined, priceCurrency: "GBP",
         businessFunction: sale ? "http://purl.org/goodrelations/v1#Sell" : "http://purl.org/goodrelations/v1#LeaseOut",
         seller: { "@type": "RealEstateAgent", name: "Arete & Co", url: "https://www.areteandco.com" } },
