@@ -200,6 +200,7 @@ def build(card):
 </main>
 {foot}
 <script>{{const m=document.querySelector(".menu"),n=document.getElementById("nav");if(m&&n)m.addEventListener("click",()=>{{const o=n.classList.toggle("open");m.setAttribute("aria-expanded",o)}});}}</script>
+<script src="/photos.js?v=1"></script>
 <script src="/people.js?v=2"></script>
 </body>
 </html>
