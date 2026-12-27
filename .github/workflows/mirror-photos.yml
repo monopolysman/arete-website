@@ -1,0 +1,31 @@
+name: Keep our own copy of listing photos
+on:
+  push:
+    branches: [main]
+    paths: [listings.json, tools/mirror_photos.py, .github/workflows/mirror-photos.yml]
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mirror-photos
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 -m pip install --quiet "Pillow>=11,<14"
+      - run: python3 tools/mirror_photos.py
+      - name: Save new copies
+        run: |
+          git add photos listings.json photo-sources.json
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "Arete photo copier"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Save our own copies of listing photos"
+          git pull --rebase origin main
+          git push
