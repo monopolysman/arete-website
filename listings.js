@@ -28,7 +28,7 @@
     document.getElementById("ls-count").textContent = rows.length + (rows.length === 1 ? " home" : " homes");
     grid.innerHTML = rows.length ? rows.slice(0, shown).map(function (h) {
       return '<article class="ls-card"><a class="ls-open" href="/property.html?id=' + encodeURIComponent(h.id) + '">' +
-        '<span class="ls-ph"><img src="' + esc(h.images[0]) + '" alt="" loading="lazy" decoding="async"><span class="ls-tag">' + (h.kind === "sale" ? "For sale" : "To let") + "</span>" +
+        '<span class="ls-ph"><img src="' + esc(h.images[0]) + '" alt="" loading="lazy" decoding="async"><span class="ls-tag">' + (h.kind === "sale" ? "For sale" : esc(h.term || "To let")) + "</span>" +
         (h.imageNote ? '<span style="position:absolute;right:10px;bottom:10px;background:rgba(46,19,24,.78);color:#fff;font-size:11px;letter-spacing:.04em;padding:3px 9px;border-radius:999px">Virtually staged</span>' : "") + "</span>" +
         '<span class="ls-body"><span class="pc-area">' + esc(h.area) + " · " + esc(h.district) + "</span>" +
         "<h3>" + esc(h.road) + "</h3>" +
@@ -49,7 +49,7 @@
     dlg.querySelector(".ls-gal").innerHTML = h.images.map(function (u, i) { return '<img src="' + esc(u) + '" alt="' + esc(h.road) + ", photograph " + (i + 1) + '" loading="lazy" decoding="async">'; }).join("");
     var avail = h.available ? "<li>Available " + esc(new Date(h.available + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })) + "</li>" : "";
     dlg.querySelector(".ls-d-body").innerHTML =
-      '<span class="kicker">' + (h.kind === "sale" ? "For sale" : "To let") + " · " + esc(h.area) + ", " + esc(h.district) + "</span>" +
+      '<span class="kicker">' + (h.kind === "sale" ? "For sale" : esc(h.term || "To let")) + " · " + esc(h.area) + ", " + esc(h.district) + "</span>" +
       '<h3 id="ls-d-h">' + esc(h.road) + "</h3>" +
       '<p class="pc-price">' + esc(h.price) + "</p>" +
       '<ul class="pc-facts">' + facts(h) + avail + "</ul>" +

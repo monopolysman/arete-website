@@ -33,7 +33,7 @@
     };
     var first = b.name.split(" ")[0];
     var sale = h.kind === "sale";
-    var label = (sale ? "For sale" : "To let") + " · " + h.area + ", " + h.district;
+    var label = (sale ? "For sale" : h.term || "To let") + " · " + h.area + ", " + h.district;
     var title = h.road + ", " + h.area + " " + h.district;
     var about = h.road + ", " + h.area + " " + h.district + " (" + h.price + ")";
     var url = location.origin + "/property.html?id=" + h.id;
