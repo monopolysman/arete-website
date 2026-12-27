@@ -12,7 +12,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function plural(n, w) { return n ? n + " " + w + (n > 1 ? "s" : "") : ""; }
   function facts(h) {
-    return [plural(h.beds, "bedroom"), plural(h.baths, "bathroom"), h.sqft ? h.sqft.toLocaleString("en-GB") + " sq ft" : "", h.tenure || ""]
+    return [h.beds === 0 ? "Studio" : plural(h.beds, "bedroom"), plural(h.baths, "bathroom"), h.sqft ? h.sqft.toLocaleString("en-GB") + " sq ft" : "", h.tenure || ""]
       .filter(Boolean).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("");
   }
   function amount(p) {

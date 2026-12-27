@@ -37,7 +37,7 @@
     var title = h.road + ", " + h.area + " " + h.district;
     var about = h.road + ", " + h.area + " " + h.district + " (" + h.price + ")";
     var url = location.origin + "/property.html?id=" + h.id;
-    var facts = [plural(h.beds, "bedroom"), plural(h.baths, "bathroom"), h.sqft ? h.sqft.toLocaleString("en-GB") + " sq ft" : "", h.tenure || "",
+    var facts = [h.beds === 0 ? "Studio" : plural(h.beds, "bedroom"), plural(h.baths, "bathroom"), h.sqft ? h.sqft.toLocaleString("en-GB") + " sq ft" : "", h.tenure || "",
       h.available ? "Available " + new Date(h.available + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : ""].filter(Boolean);
     var imgs = h.images || [];
     // Key information: the same set on every home. Values come from details.json; anything not held yet says so.
@@ -50,7 +50,7 @@
 
     document.title = h.seoTitle || (h.road + ", " + h.area + " | " + h.price + " | Arete & Co");
     var md = document.querySelector('meta[name="description"]');
-    var metaDesc = h.seoDescription || ((sale ? "For sale: " : "To let: ") + [plural(h.beds, "bedroom"), "home on " + h.road + ", " + h.area + ", " + h.price].filter(Boolean).join(" ") + ". Arete & Co.");
+    var metaDesc = h.seoDescription || ((sale ? "For sale: " : "To let: ") + [h.beds === 0 ? "Studio" : plural(h.beds, "bedroom"), "home on " + h.road + ", " + h.area + ", " + h.price].filter(Boolean).join(" ") + ". Arete & Co.");
     if (md) md.setAttribute("content", metaDesc);
     // Search engines: canonical link and structured data for this listing (road and district only, never a house number)
     var canon = document.querySelector('link[rel="canonical"]') || document.head.appendChild(Object.assign(document.createElement("link"), { rel: "canonical" }));

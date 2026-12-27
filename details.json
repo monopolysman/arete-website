@@ -6,10 +6,11 @@
  "859682": {"epc": "B", "parking": "Underground"},
  "859691": {"furnishing": "Furnished or unfurnished"},
  "859918": {"councilTax": "H", "epc": "C"},
- "863606": {"furnishing": "Furnished"},
  "863608": {"furnishing": "Furnished"},
  "863611": {"furnishing": "Furnished"},
  "863638": {"furnishing": "Furnished"},
  "863639": {"furnishing": "Furnished"},
- "863641": {"furnishing": "Furnished"}
+ "863641": {"furnishing": "Furnished"},
+ "let-6025": {"furnishing": "Furnished"},
+ "let-1091": {"furnishing": "Furnished"}
 }

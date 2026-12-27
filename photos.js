@@ -1,9 +1,9 @@
-/* Arete & Co photo fallback. Listing photos are served by Rex; if one cannot load (for example while
+/* Arete & Co photo fallback. Listing photos are served by Rex (Residential Land rentals: by the landlord); if one cannot load (for example while
    Rex is offline) show our own copy from /photos, or a house-style panel where we hold no copy.
    Used only when Rex fails, so the full Rex galleries return by themselves. Folder names are roads only. Load before the listing scripts. */
 (function () {
   "use strict";
-  var HOST = "cdns.rexsoftware.com";
+  var HOST = /cdns\.rexsoftware\.com|rl-assets-prod\.azureedge\.net/; // Rex, and Residential Land (rentals)
   // Rex listing id: [folder in /photos, number of photos]
   var LOCAL = {
     858445: ["bayswater-road", 5], 859791: ["bayswater-road", 5],
@@ -42,7 +42,7 @@
   }
   document.addEventListener("error", function (e) {
     var i = e.target;
-    if (!i || i.tagName !== "IMG" || i.src.indexOf(HOST) < 0) return;
+    if (!i || i.tagName !== "IMG" || !HOST.test(i.src)) return;
     var ours = i.closest(".ls-ph") ? local((i.src.match(/\/listings\/(\d+)\//) || [])[1]) : [];
     if (ours.length) { i.src = ours[0]; return; }
     var thumb = i.closest(".pp-thumbs"), track = i.closest("#pptrack");
