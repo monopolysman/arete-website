@@ -433,38 +433,6 @@
   ]
  },
  {
-  "id": 859918,
-  "kind": "let",
-  "road": "Rex Place",
-  "area": "Mayfair",
-  "district": "W1K",
-  "price": "£24,500 a month",
-  "beds": 3,
-  "baths": null,
-  "sqft": 2399,
-  "tenure": null,
-  "available": "2026-11-12",
-  "heading": "A recently refurbished three-bedroom mews house arranged over five floors in the heart of Mayfair. Discreetly positioned on...",
-  "description": "An exceptional three-bedroom mews house discreetly positioned on Rex Place, a quiet and historic Mayfair address tucked between Mount Street and Park Lane.\n\nRecently refurbished and arranged over five floors, the property offers approximately 2,399 sq ft of beautifully presented accommodation, combining the privacy and character of a traditional Mayfair mews with a contemporary, high-specification finish.\n\nThe house comprises two elegant reception spaces, a modern kitchen, three generous double bedrooms and three bathrooms, making it ideally suited to a professional tenant, couple, family or international client seeking a refined London base.\n\nRex Place is one of Mayfair’s discreet residential pockets, moments from Hyde Park, Mount Street, Park Lane, Grosvenor Square and the area’s world-class restaurants, private members’ clubs, boutiques and hotels.\n\nA rare opportunity to rent a newly refurbished mews house in one of London’s most prestigious neighbourhoods.\n\nKey Features:\n- Recently refurbished Mayfair mews house\n- Three double bedrooms, plus a flexible additional room\n- Three bathrooms\n- Two reception rooms\n- Approximately 2,399 sq ft\n- Arranged over five floors\n- Quiet mews location\n- Moments from Mount Street, South Audley Street, Park Lane and Hyde Park\n- Available immediately\n- Council Tax Band H\n- EPC Rating C\n\n£24,500 per calendar month | £5,654 per week\n3 bedrooms | 3 bathrooms | 2 reception rooms | 2,399 sq ft\nCouncil Tax Band H | EPC Rating C | Available immediately",
-  "images": [
-   "https://uk-crm.cdns.rexsoftware.com/app/livestore/accounts/6683/listings/859918/images/27-reception-room-3_891f-2d02-ab76-007e-48df-476f-7fd2-75c8_20261113025111_800x600.jpg",
-   "https://uk-crm.cdns.rexsoftware.com/app/livestore/accounts/6683/listings/859918/images/30-kitchen-dining-2_fb7a-2069-149d-5f98-31dc-89d8-13d4-09e6_20261113025114_800x600.jpg",
-   "https://uk-crm.cdns.rexsoftware.com/app/livestore/accounts/6683/listings/859918/images/02-living-room_125c-31a0-e516-7eb8-e6ed-e087-b75c-b321_20261113025047_800x600.jpg",
-   "https://uk-crm.cdns.rexsoftware.com/app/livestore/accounts/6683/listings/859918/images/04-living-room-2_fb6a-687d-8a61-9a0c-622f-1e9c-bdc6-b075_20261113025050_800x600.jpg",
-   "https://uk-crm.cdns.rexsoftware.com/app/livestore/accounts/6683/listings/859918/images/33-kitchen-detail_02a9-caef-de4d-7047-92d2-4f92-ac66-6df5_20261113025117_800x600.jpg",
-   "https://uk-crm.cdns.rexsoftware.com/app/livestore/accounts/6683/listings/859918/images/08-entrance-hall_f3a3-05aa-66b9-3b2c-be39-3d6d-fbda-7b98_20261113025054_800x600.jpg",
-   "https://uk-crm.cdns.rexsoftware.com/app/livestore/accounts/6683/listings/859918/images/05-kitchen_9c2b-9581-4467-bab1-091b-6adf-88d1-05c2_20261113025051_800x600.jpg",
-   "https://uk-crm.cdns.rexsoftware.com/app/livestore/accounts/6683/listings/859918/images/11-bedroom-1-alt_7075-9837-5768-3bd0-258b-8781-5d20-8e84_20261113025057_800x600.jpg",
-   "https://uk-crm.cdns.rexsoftware.com/app/livestore/accounts/6683/listings/859918/images/03-bedroom-1_82c0-4648-cd7a-4904-63e7-2869-c049-77e0_20261113025048_800x600.jpg",
-   "https://uk-crm.cdns.rexsoftware.com/app/livestore/accounts/6683/listings/859918/images/01-doorway-staircase_b2f1-0dad-852d-dc4a-46fc-3364-e31c-3d6e_20261113025047_800x600.jpg",
-   "https://uk-crm.cdns.rexsoftware.com/app/livestore/accounts/6683/listings/859918/images/29-loft-sitting-room_5b68-a026-e223-fbcc-458e-81e9-491d-3901_20261113025113_800x600.jpg",
-   "https://uk-crm.cdns.rexsoftware.com/app/livestore/accounts/6683/listings/859918/images/31-dining-table_851d-aec4-beaa-7088-ccc5-30c7-8e72-7a7e_20261113025115_800x600.jpg"
-  ],
-  "floorplans": [
-   "https://uk-crm.cdns.rexsoftware.com/app/livestore/accounts/6683/listings/859918/floorplans/Screenshot-2026-11-1_bdaa-584a-e358-76f7-557c-f3ec-9010-9c1c_20261113024422.jpg"
-  ]
- },
- {
   "id": 861598,
   "kind": "let",
   "road": "Allen Street",
