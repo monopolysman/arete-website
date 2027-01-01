@@ -1,4 +1,4 @@
-"""Build landlords.html, valuation.html, join.html, areas.html, sitemap.xml and robots.txt.
+"""Build landlords.html, valuation.html, join.html, areas.html, aviation.html, sitemap.xml and robots.txt.
 Run from the repository root: python3 tools/build_pages.py
 Styles, masthead and footer come from index.html, so every page looks the same."""
 import html, json, os, re
@@ -98,10 +98,54 @@ AREAS = [("mayfair","Mayfair","W1","Georgian squares, grand mansion blocks and n
 AREA = """<section class="ph"><div class="wrap"><span class="kicker">Area guides</span><h1>The neighbourhoods we know best</h1><p>A short introduction to the parts of prime central London where we work most often.</p></div></section><div class="wrap"><section class="s">""" + "".join(
  f'<article class="area" id="{i}"><div><h2>{n}</h2><p class="pc">{pc}</p></div><div><p>{a}</p><p>{b}</p><p class="rec">From our founder\'s track record: {t}</p><p><a href="./#listings">See our current homes</a></p></div></article>' for i,n,pc,a,b,t in AREAS) + """<div class="btns"><a class="btn dark" href="valuation.html">Request a valuation</a><a class="btn" href="./#enquire" style="box-shadow:inset 0 0 0 1px var(--rule)">Start a private search</a></div></section></div>"""
 
+AV_CSS = """<style>
+.av .ph{background:#23272c;overflow:hidden}.av .ph .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,64px);align-items:center}.av .ph svg{width:100%;height:auto}
+.av .ph h1{max-width:none;font-size:clamp(38px,4.9vw,66px)}.av .btn.light{color:#23272c}.av .ph .btn.ghost{box-shadow:inset 0 0 0 1px #5b646e}
+@media(max-width:860px){.av .ph .wrap{grid-template-columns:minmax(0,1fr)}.av .ph svg{max-width:440px;margin-top:8px}}
+.jets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}.jets article{padding:28px 24px 30px 0;border-bottom:1px solid var(--rule);display:grid;gap:8px;align-content:start}.jets article+article{padding-left:24px;border-left:1px solid var(--rule)}
+.jets h3{font-size:24px!important;color:var(--bur)}.jets b{font-weight:500;font-size:16px}.jets p{color:var(--muted);font-size:16px;margin:0}
+@media(max-width:980px){.jets{grid-template-columns:repeat(2,minmax(0,1fr))}.jets article:nth-child(odd){padding-left:0;border-left:0}}@media(max-width:560px){.jets{grid-template-columns:minmax(0,1fr)}.jets article,.jets article+article{padding:22px 0;border-left:0}}
+.rt td:last-child{white-space:normal;font-weight:400;color:var(--muted)}.rt td,.rt th{padding-block:15px}.rts{display:grid;gap:44px}.rts h3{font-size:22px!important;color:var(--bur);margin-bottom:6px}
+@media(max-width:560px){.rt thead{display:none}.rt tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--rule)}.rt tbody th,.rt td{padding:0;border:0}.rt td:last-child{grid-column:1/-1;font-size:15px}}
+.av .fine{max-width:78ch;color:var(--muted);font-size:15px;border-top:1px solid var(--rule);padding-top:22px}.av .fine p+p{margin-top:10px}
+</style>"""
+def routes(t, rows): return f'<div><h3>{t}</h3><table class="ft rt"><thead><tr><th>Route</th><th>Flight time</th><th>Usually flown in</th></tr></thead><tbody>' + "".join(f"<tr><th>{a}</th><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows) + "</tbody></table></div>"
+AVIA = AV_CSS + f"""<div class="av"><section class="ph"><div class="wrap"><div><span class="kicker">Arete &amp; Co Aviation</span><h1>Tell us where.<br>We arrange the rest.</h1>
+<p>Private jet charter for one journey or a whole season, and advice when you are buying or selling an aircraft. You deal with one person throughout.</p>
+<div class="btns"><a class="btn light" href="#request">Request a flight</a><a class="btn ghost" href="#routes">See flight times</a></div></div>
+<svg viewBox="-470 -290 920 480" aria-hidden="true" fill="none" stroke="#63B8B1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-11)"><path d="M90 -30L20 -96L48 -96L170 -36" fill="#23272c"/><path d="M-336 -28L-398 -160H-334L-206 -42Z" fill="#23272c"/><path d="M-370 -140H-322" opacity=".6" stroke-width="1.600"/><path d="M-390 -10C-300 -34 -180 -46 -20 -46L210 -46C285 -46 330 -34 362 -12C384 2 398 12 400 18C372 36 300 44 210 44L-90 44C-210 44 -320 22 -390 -10Z" fill="#23272c"/><path d="M-448 -172H-296L-312 -158H-436Z" fill="#23272c"/><path d="M-236 -78H-112C-94 -74 -86 -58 -92 -40H-236C-250 -50 -250 -68 -236 -78Z" fill="#23272c"/><path d="M-112 -78C-122 -66 -122 -52 -112 -40M-236 -59H-256" stroke-width="1.800"/><path d="M268 -38L326 -20C336 -14 330 -6 318 -6L262 -8Z" fill="#F1DFB4" fill-opacity=".95"/><path d="M296 -29L294 -7" stroke-width="1.800"/><path d="M214 -34H244V34H214Z" stroke-width="1.800"/><g fill="#F1DFB4" fill-opacity="1" stroke-width="1.800"><rect x="-76" y="-26" width="18" height="26" rx="9"/><rect x="-36" y="-26" width="18" height="26" rx="9"/><rect x="4" y="-26" width="18" height="26" rx="9"/><rect x="44" y="-26" width="18" height="26" rx="9"/><rect x="84" y="-26" width="18" height="26" rx="9"/><rect x="124" y="-26" width="18" height="26" rx="9"/><rect x="164" y="-26" width="18" height="26" rx="9"/></g><path d="M-340 6C-200 26 60 24 396 20" opacity=".5" stroke-width="1.600"/><path d="M50 28L-166 132H-104L164 36Z" fill="#23272c"/><path d="M20 52L-120 122" opacity=".5" stroke-width="1.600"/><path d="M-166 132L-196 92L-178 90L-134 132Z" fill="#23272c"/></g></svg></div></section>
+<div class="wrap">
+<section class="s">{head("The aircraft","Which jet suits your trip","The right choice depends on how far you are going, how many of you are travelling and what you are bringing. We suggest the options and explain the difference.")}
+<div class="jets"><article><h3>Light</h3><b>Up to 6 or 7 guests</b><b>Flights of up to about 3 hours</b><p>Short European trips and smaller airports. Luggage space is limited, so tell us about skis or golf clubs.</p></article>
+<article><h3>Midsize</h3><b>Up to 8 guests</b><b>Flights of up to about 5 hours</b><p>More headroom and more room for bags. A comfortable choice for the Greek islands or Cyprus.</p></article>
+<article><h3>Super-midsize</h3><b>Up to 9 or 10 guests</b><b>Flights of up to about 7 hours</b><p>A larger cabin with the range for the Gulf. Well suited to families and business groups.</p></article>
+<article><h3>Long-range</h3><b>12 guests or more</b><b>Flights of 7 hours and beyond</b><p>Separate living areas and beds for overnight flights, such as London to New York or the Maldives.</p></article></div>
+<p class="note">A general guide. Seats, range and luggage space vary from one aircraft to another.</p></section>
+<section class="s" id="routes">{head("Flight times","How long will it take?","Some well-known routes from London and Dubai. If yours is not here, ask us.")}
+<div class="rts">{routes("From London",[("Paris","About 1 hour","Light"),("Geneva","About 1 hr 30","Light"),("St Moritz (Samedan)","About 1 hr 40","Light or midsize, daylight and weather permitting"),("Nice, for Monaco and Cannes","About 1 hr 45","Light"),("Milan","About 1 hr 45","Light"),("Ibiza","About 2 hr 15","Light or midsize"),("Olbia, for Porto Cervo","About 2 hr 15","Light or midsize"),("Mykonos","About 3 hr 50","Midsize"),("Larnaca","About 4 hr 45","Midsize or super-midsize"),("Riyadh","About 6 hr 30","Super-midsize or long-range"),("Dubai","About 7 hours","Super-midsize or long-range"),("New York","About 7 hr 45","Long-range")])}
+{routes("From Dubai",[("Riyadh","About 1 hr 30","Light or midsize"),("Mal\u00e9, for the Maldives","About 4 hr 30","Midsize or super-midsize"),("Mykonos","About 4 hr 45","Midsize or super-midsize"),("Nice","About 6 hr 15","Super-midsize or long-range")])}</div>
+<p class="note">Estimated time in the air. Wind, routing and the aircraft all make a difference, and your quote will give the expected time.</p></section>
+<section class="s">{head("How it works","From request to take-off","Send us the outline. We come back with options you can compare.")}
+<ol class="steps"><li><div><b>You tell us the journey</b><span>Where, when and how many of you. Rough dates are fine.</span></div></li>
+<li><div><b>We ask licensed operators</b><span>We look for suitable aircraft that are available for your dates.</span></div></li>
+<li><div><b>You compare the options</b><span>For each one, you see the aircraft, the operator, the price and what it includes.</span></div></li>
+<li><div><b>You fly</b><span>We settle the details with the operator: airport, catering, pets, luggage and cars at each end.</span></div></li></ol></section>
+<section class="s">{head("Ownership","Buying or selling an aircraft","The same advice and discretion we bring to homes and yachts.")}
+{arts("am",[("Buying","We help you define what you need, search for it, and represent you through to delivery."),("Selling","Discreet marketing to qualified buyers, without your aircraft being advertised widely unless you wish."),("Introductions","Operators, management companies and financiers who suit your plans.")])}</section>
+<section class="s" id="request"><div class="vf"><div><span class="kicker">Request a flight</span><h2 style="font-size:clamp(34px,4.2vw,52px);font-weight:400;color:var(--bur)">Where would you like to go?</h2><p style="color:var(--muted);margin-top:16px">We will reply to you personally with options. There is no obligation to book.</p><p style="color:var(--muted);margin-top:12px">Travelling soon? Call <a href="tel:+447703624175">+44 7703 624175</a>.</p></div>
+<form data-enquiry="Private flight request" data-topic="Aviation" novalidate>
+<div class="row2"><label>From<input name="from" data-label="From" placeholder="City or airport"></label><label>To<input name="to" data-label="To" placeholder="City or airport"></label></div>
+<div class="row2"><label>Departing<input name="out" type="date" data-label="Departing"></label><label>Returning (optional)<input name="back" type="date" data-label="Returning"></label></div>
+<div class="row2"><label>Passengers<select name="pax" data-label="Passengers"><option>1 to 2</option><option>3 to 4</option><option>5 to 7</option><option>8 to 10</option><option>More than 10</option></select></label><label>Your dates are<select name="flex" data-label="Dates"><option>Fixed</option><option>Flexible by a day or two</option><option>Not decided yet</option></select></label></div>
+{WHO}<label>Telephone (optional)<input name="tel" type="tel" autocomplete="tel"></label>
+<label>Anything else (optional)<textarea name="msg" data-label="Message" placeholder="Extra stops, pets, skis, or an aircraft you would like to buy or sell"></textarea></label>{FORM_END % "Request a flight"}</div></section>
+<section class="s"><div class="fine"><p>Arete &amp; Co is not an airline and does not operate aircraft. Flights are operated by licensed carriers, and we tell you which one before you book.</p><p>Before you pay, we confirm in writing the role in which we are acting and whether your booking is ATOL protected.</p></div></section></div></div>"""
+
 PAGES = {"landlords.html":("Let your property in prime London | Arete & Co","Letting and full management for landlords in prime central London, with our fees and services set out clearly.",LANDLORD),
 "valuation.html":("Request a property valuation | Arete & Co","Request a sales or rental valuation from a senior broker at Arete & Co in Mayfair.",VAL),
 "join.html":("Join Arete & Co as a broker","Membership for experienced, self-employed brokers: what is included and how to apply.",JOIN),
-"areas.html":("Prime central London area guides | Arete & Co","Short guides to Mayfair, Knightsbridge, Belgravia, Chelsea, Notting Hill, Holland Park, Marylebone and St John's Wood.",AREA)}
+"areas.html":("Prime central London area guides | Arete & Co","Short guides to Mayfair, Knightsbridge, Belgravia, Chelsea, Notting Hill, Holland Park, Marylebone and St John's Wood.",AREA),
+"aviation.html":("Private jet charter from London and Dubai | Arete & Co Aviation","Private jet charter, and advice on buying and selling aircraft. Flight times, which jet suits your trip, and a simple way to request a flight.",AVIA)}
 for f,(t,d,b) in PAGES.items():
     t,d=html.escape(t),html.escape(d)
     open(f,"w",encoding="utf-8").write(f"""<!DOCTYPE html>
@@ -131,6 +175,6 @@ for f,(t,d,b) in PAGES.items():
 </body>
 </html>
 """)
-urls=["","landlords.html","valuation.html","join.html","areas.html","legal.html"]+[p+"/" for p in ("alex","ahmad","ramy","sasha","ryan","hedi")]+[f"property.html?id={x['id']}" for x in json.load(open("listings.json"))]
+urls=["","landlords.html","valuation.html","join.html","areas.html","aviation.html","legal.html"]+[p+"/" for p in ("alex","ahmad","ramy","sasha","ryan","hedi")]+[f"property.html?id={x['id']}" for x in json.load(open("listings.json"))]
 open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in urls)+"</urlset>\n")
 open("robots.txt","w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
