@@ -99,15 +99,26 @@ AREA = """<section class="ph"><div class="wrap"><span class="kicker">Area guides
  f'<article class="area" id="{i}"><div><h2>{n}</h2><p class="pc">{pc}</p></div><div><p>{a}</p><p>{b}</p><p class="rec">From our founder\'s track record: {t}</p><p><a href="./#listings">See our current homes</a></p></div></article>' for i,n,pc,a,b,t in AREAS) + """<div class="btns"><a class="btn dark" href="valuation.html">Request a valuation</a><a class="btn" href="./#enquire" style="box-shadow:inset 0 0 0 1px var(--rule)">Start a private search</a></div></section></div>"""
 
 AV_CSS = """<style>
+@font-face{font-family:Cormorant;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Cormorant;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:300 400;font-display:swap;src:url(fonts/eb-garamond-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:500 700;font-display:swap;src:url(fonts/eb-garamond-latin-500-normal.woff2) format("woff2")}
+:root{--serif:Cormorant,Garamond,Georgia,serif;--small-serif:Cormorant,Garamond,Georgia,serif;--sans:"EB Garamond",Garamond,Georgia,serif}
+body{font-size:20px;line-height:1.5}.mast nav{font-size:17px}.mast nav a{letter-spacing:0}.mast .menu,.av .btn{font-size:18px}.av .kicker{font-size:19px}
+.av h3,.av .steps b,.av .ft tbody th{font-weight:600!important}.av .head p,.av .vf p,.av .ph p{font-size:20px}.av .ph h1,.av h2{letter-spacing:-.01em}
+.av .steps b{font-size:24px}.av .steps span,.av .am p,.av .am article p{font-size:19px}.av .ft tbody th{font-size:24px}.av .ft thead th{font-size:17px}.av .ft td{font-size:19px}.av .note,.av .fine,.av .formnote{font-size:17px!important}
+.av label{font-size:17px}.av input,.av select,.av textarea{font-size:19px}footer nav{font-size:17px}footer .legal{font-size:15px}
+@media(max-width:1300px){.mast nav a{font-size:20px}}
+.mast{background:#23272c;--hair:#41474f}@media(max-width:1300px){.mast nav{background:#23272c}}
 .av .ph{background:#23272c;overflow:hidden}.av .ph .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,64px);align-items:center}.av .ph svg{width:100%;height:auto}
-.av .ph h1{max-width:none;font-size:clamp(38px,4.9vw,66px)}.av .btn.light{color:#23272c}.av .ph .btn.ghost{box-shadow:inset 0 0 0 1px #5b646e}
+.av .ph h1{max-width:none;font-size:clamp(44px,5.8vw,80px)}.av .btn.light{color:#23272c}.av .ph .btn.ghost{box-shadow:inset 0 0 0 1px #5b646e}
 @media(max-width:860px){.av .ph .wrap{grid-template-columns:minmax(0,1fr)}.av .ph svg{max-width:440px;margin-top:8px}}
 .jets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}.jets article{padding:28px 24px 30px 0;border-bottom:1px solid var(--rule);display:grid;gap:8px;align-content:start}.jets article+article{padding-left:24px;border-left:1px solid var(--rule)}
-.jets h3{font-size:24px!important;color:var(--bur)}.jets b{font-weight:500;font-size:16px}.jets p{color:var(--muted);font-size:16px;margin:0}
+.jets h3{font-size:28px!important;color:var(--bur)}.jets b{font-weight:500;font-size:19px}.jets p{color:var(--muted);font-size:19px;margin:0}
 @media(max-width:980px){.jets{grid-template-columns:repeat(2,minmax(0,1fr))}.jets article:nth-child(odd){padding-left:0;border-left:0}}@media(max-width:560px){.jets{grid-template-columns:minmax(0,1fr)}.jets article,.jets article+article{padding:22px 0;border-left:0}}
-.rt td:last-child{white-space:normal;font-weight:400;color:var(--muted)}.rt td,.rt th{padding-block:15px}.rts{display:grid;gap:44px}.rts h3{font-size:22px!important;color:var(--bur);margin-bottom:6px}
-@media(max-width:560px){.rt thead{display:none}.rt tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--rule)}.rt tbody th,.rt td{padding:0;border:0}.rt td:last-child{grid-column:1/-1;font-size:15px}}
-.av .fine{max-width:78ch;color:var(--muted);font-size:15px;border-top:1px solid var(--rule);padding-top:22px}.av .fine p+p{margin-top:10px}
+.rt td:last-child{white-space:normal;font-weight:400;color:var(--muted)}.rt td,.rt th{padding-block:15px}.rts{display:grid;gap:44px}.rts h3{font-size:30px!important;color:var(--bur);margin-bottom:6px}
+@media(max-width:560px){.rt thead{display:none}.rt tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--rule)}.rt tbody th,.rt td{padding:0;border:0}.rt td:last-child{grid-column:1/-1;font-size:18px}}
+.av .fine{max-width:78ch;color:var(--muted);border-top:1px solid var(--rule);padding-top:22px}.av .fine p+p{margin-top:10px}
 </style>"""
 def routes(t, rows): return f'<div><h3>{t}</h3><table class="ft rt"><thead><tr><th>Route</th><th>Flight time</th><th>Usually flown in</th></tr></thead><tbody>' + "".join(f"<tr><th>{a}</th><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows) + "</tbody></table></div>"
 AVIA = AV_CSS + f"""<div class="av"><section class="ph"><div class="wrap"><div><span class="kicker">Arete &amp; Co Aviation</span><h1>Tell us where.<br>We arrange the rest.</h1>
@@ -160,7 +171,7 @@ for f,(t,d,b) in PAGES.items():
 <link rel="canonical" href="{SITE}{f}">
 <meta property="og:type" content="website"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{SITE}{f}"><meta property="og:image" content="{SITE}share.jpg"><meta name="twitter:card" content="summary_large_image">
 {icons}
-<meta name="theme-color" content="#401C22">
+<meta name="theme-color" content="{"#23272C" if f=="aviation.html" else "#401C22"}">
 <script>if(window.top!==window.self){{document.documentElement.style.display="none";try{{window.top.location=window.location.href}}catch(e){{}}}}</script>
 {css}{EXTRA}
 <script defer src="/analytics.js"></script>
