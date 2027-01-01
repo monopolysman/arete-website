@@ -188,7 +188,7 @@ def build(card):
     <form id="mg-form" novalidate>
       <div class="row2"><label>Your name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
       <div class="row2"><label>Telephone (optional)<input name="tel" type="tel" autocomplete="tel"></label>
-        <label>I'm interested in<select name="topic"><option>Buying a property</option><option>Selling a property</option><option>Renting a home</option><option>Letting a property</option><option>Asset management</option><option>Yachting</option><option>Something else</option></select></label></div>
+        <label>I'm interested in<select name="topic"><option>Buying a property</option><option>Selling a property</option><option>Renting a home</option><option>Letting a property</option><option>Asset management</option><option>Yachting</option><option>Aviation</option><option>Something else</option></select></label></div>
       <input name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <label>Your message<textarea name="msg" placeholder="Area, budget, timing, or anything else that helps"></textarea></label>
       <p class="formnote" id="mg-status" role="status">Recorded in our client system so we can reply. See our <a href="/legal.html#privacy">privacy notice</a>.</p>
